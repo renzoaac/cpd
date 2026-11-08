@@ -1,0 +1,19 @@
+---
+import type { Item } from "../lib/selectors";
+
+interface Props {
+  item: Item;
+  grande?: boolean;
+}
+const { item, grande = false } = Astro.props;
+
+const etiquetas = { servicio: "Servicio", clase: "Clase", script: "Script", dashboard: "Dashboard" } as const;
+const fecha = item.fecha.toLocaleDateString("es-PE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+---
+
+<a class:list={["tarjeta", { "tarjeta-grande": grande }]} href={item.href}>
+  <span class="etiqueta">{etiquetas[item.tipo]}</span>
+  <h3>{item.titulo}</h3>
+  {item.resumen && <p class="suave">{item.resumen}</p>}
+  <span class="tenue">{fecha}</span>
+</a>

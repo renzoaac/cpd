@@ -27,6 +27,35 @@ beforeAll(() => {
   execSync("npm run build", { cwd: RAIZ, stdio: "pipe" });
 });
 
+describe("Inicio (sin contenido publicado)", () => {
+  const html = () => leerPagina("index.html");
+
+  it("muestra Novedades y Destacados con 'Próximamente'", () => {
+    expect(html()).toContain("Novedades");
+    expect(html()).toContain("Destacados");
+    expect(html()).toContain("Próximamente");
+  });
+
+  it("nunca muestra la cadena 'undefined' ni 'null'", () => {
+    expect(html()).not.toMatch(/undefined|null/);
+  });
+
+  it("tiene un botón de WhatsApp en el cuerpo, además del flotante", () => {
+    expect(html()).toMatch(/class="btn btn-wa"/);
+    expect(html()).toContain('id="whatsapp-flotante"');
+  });
+
+  it("la línea de confianza no inventa años de experiencia", () => {
+    expect(html()).toContain("Docente universitario");
+    expect(html()).not.toContain("años de experiencia");
+  });
+
+  it("usa un título neutro mientras el héroe esté pendiente", () => {
+    expect(html()).toMatch(/<h1[^>]*>\s*Comunidad para el Desarrollo/);
+    expect(html()).not.toContain("PENDIENTE");
+  });
+});
+
 describe("estructura común de todas las páginas", () => {
   it("la página 404 existe", () => {
     expect(existsSync(join(DIST, "404.html"))).toBe(true);
