@@ -1,0 +1,10 @@
+---
+import { SITE } from "../config/site";
+import { whatsappHref } from "../lib/whatsapp";
+
+const href = whatsappHref(SITE.whatsappNumber, SITE.whatsappMensaje);
+---
+
+<a id="whatsapp-flotante" class="wa-flotante" href={href} target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <span class="wa-largo">Escribir por WhatsApp</span><span class="wa-corto">WhatsApp</span>
+</a>

@@ -1,0 +1,12 @@
+---
+import { SITE } from "../config/site";
+import { whatsappHref } from "../lib/whatsapp";
+
+interface Props {
+  texto?: string;
+}
+const { texto = "Escribir por WhatsApp" } = Astro.props;
+const href = whatsappHref(SITE.whatsappNumber, SITE.whatsappMensaje);
+---
+
+<a class="btn btn-wa" href={href} target="_blank" rel="noopener">{texto}</a>

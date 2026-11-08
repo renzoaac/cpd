@@ -1,0 +1,24 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/logo-completo.jpg";
+import { SITE } from "../config/site";
+import { ruta } from "../lib/url";
+
+const enlaces = [
+  { texto: "Inicio", href: ruta("/") },
+  { texto: "Servicios", href: ruta("/servicios/") },
+  { texto: "Material", href: ruta("/material/") },
+  { texto: "Contacto", href: ruta("/contacto/") },
+];
+---
+
+<header class="site-header">
+  <div class="container header-fila">
+    <a class="logo" href={ruta("/")} aria-label={SITE.nombre}>
+      <Image src={logo} alt={SITE.nombre} width={220} loading="eager" />
+    </a>
+    <nav aria-label="Principal">
+      {enlaces.map((e) => <a href={e.href}>{e.texto}</a>)}
+    </nav>
+  </div>
+</header>

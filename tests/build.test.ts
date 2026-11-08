@@ -1,0 +1,54 @@
+import { execSync } from "node:child_process";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
+import { beforeAll, describe, expect, it } from "vitest";
+
+const RAIZ = process.cwd();
+const DIST = join(RAIZ, "dist");
+
+/** Lee una página compilada, p. ej. leerPagina("404.html") o leerPagina("contacto/index.html"). */
+export function leerPagina(ruta: string): string {
+  return readFileSync(join(DIST, ruta), "utf8");
+}
+
+function archivos(dir: string, ext: string): string[] {
+  return readdirSync(dir).flatMap((nombre) => {
+    const ruta = join(dir, nombre);
+    return statSync(ruta).isDirectory() ? archivos(ruta, ext) : ruta.endsWith(ext) ? [ruta] : [];
+  });
+}
+
+function enlacesDelMenu(html: string): string[] {
+  const nav = html.match(/<nav[\s\S]*?<\/nav>/)?.[0] ?? "";
+  return [...nav.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/g)].map((m) => m[1].replace(/<[^>]+>/g, "").trim());
+}
+
+beforeAll(() => {
+  execSync("npm run build", { cwd: RAIZ, stdio: "pipe" });
+});
+
+describe("estructura común de todas las páginas", () => {
+  it("la página 404 existe", () => {
+    expect(existsSync(join(DIST, "404.html"))).toBe(true);
+  });
+
+  it("el menú tiene exactamente 4 enlaces en el orden del spec", () => {
+    expect(enlacesDelMenu(leerPagina("404.html"))).toEqual(["Inicio", "Servicios", "Material", "Contacto"]);
+  });
+
+  it("incluye el botón flotante de WhatsApp con un enlace válido", () => {
+    const html = leerPagina("404.html");
+    const etiqueta = html.match(/<a\b[^>]*id="whatsapp-flotante"[^>]*>/)?.[0] ?? "";
+    expect(etiqueta).not.toBe("");
+    const href = etiqueta.match(/href="([^"]*)"/)?.[1] ?? "";
+    expect(href.startsWith("https://wa.me/51946109523?text=")).toBe(true);
+  });
+
+  it("no usa animaciones ni transiciones", () => {
+    const textos = [...archivos(DIST, ".css"), ...archivos(DIST, ".html")].map((f) => readFileSync(f, "utf8"));
+    for (const texto of textos) {
+      expect(texto).not.toMatch(/@keyframes/);
+      expect(texto).not.toMatch(/transition\s*:/);
+    }
+  });
+});
