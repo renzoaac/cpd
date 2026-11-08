@@ -108,6 +108,12 @@ p + p { margin-top: 12px; }
 .prose h2, .prose h3 { margin-top: 24px; }
 .prose ul, .prose ol { padding-left: 1.4rem; }
 
+/* Material */
+.tema { margin-top: 26px; }
+.lista-items { list-style: none; }
+.lista-items li { display: flex; gap: 12px; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--borde); }
+.lista-items .etiqueta { min-width: 78px; }
+
 /* Código con pestañas y dashboards */
 .tabs { margin: 24px 0; }
 .tab-lista { display: flex; gap: 6px; margin-bottom: 8px; }

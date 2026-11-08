@@ -81,6 +81,15 @@ describe("Servicios (sin contenido publicado)", () => {
   });
 });
 
+describe("Material (sin contenido publicado)", () => {
+  it("indica 'Próximamente' y no muestra 'undefined'", () => {
+    const html = leerPagina("material/index.html");
+    expect(html).toContain("Material");
+    expect(html).toContain("Próximamente");
+    expect(html).not.toMatch(/undefined|null/);
+  });
+});
+
 describe("estructura común de todas las páginas", () => {
   it("la página 404 existe", () => {
     expect(existsSync(join(DIST, "404.html"))).toBe(true);

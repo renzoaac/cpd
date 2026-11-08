@@ -1,0 +1,36 @@
+---
+import Base from "../../../layouts/Base.astro";
+import { materialItems } from "../../../lib/entradas";
+import { agruparMaterial } from "../../../lib/material";
+import { ruta } from "../../../lib/url";
+
+export async function getStaticPaths() {
+  const cursos = agruparMaterial(await materialItems());
+  return cursos.map((curso) => ({ params: { curso: curso.slug }, props: { curso } }));
+}
+
+const { curso } = Astro.props;
+const etiquetas = { clase: "Clase", script: "Script", dashboard: "Dashboard" } as const;
+---
+
+<Base titulo={curso.nombre} descripcion={`Material del curso ${curso.nombre}.`}>
+  <section class="seccion">
+    <p class="tenue"><a href={ruta("/material/")}>← Material</a></p>
+    <h1>{curso.nombre}</h1>
+    {
+      curso.temas.map((tema) => (
+        <div class="tema">
+          <h2>{tema.nombre}</h2>
+          <ul class="lista-items">
+            {tema.items.map((item) => (
+              <li>
+                <span class="etiqueta">{etiquetas[item.tipo]}</span>
+                <a href={ruta(`/material/${item.id}/`)}>{item.titulo}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </section>
+</Base>

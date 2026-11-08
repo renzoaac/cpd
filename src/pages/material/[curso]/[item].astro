@@ -1,0 +1,38 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "../../../layouts/Base.astro";
+import CodeTabs from "../../../components/CodeTabs.astro";
+import LookerEmbed from "../../../components/LookerEmbed.astro";
+import WhatsAppButton from "../../../components/WhatsAppButton.astro";
+import { slugCurso } from "../../../lib/material";
+import { ruta } from "../../../lib/url";
+
+export async function getStaticPaths() {
+  const entradas = await getCollection("material");
+  return entradas.map((entrada) => {
+    const [curso, item] = entrada.id.split("/");
+    if (!item || curso !== slugCurso(entrada.data.curso)) {
+      throw new Error(`Material "${entrada.data.titulo}" mal ubicado: ${entrada.id} (ver src/lib/material.ts)`);
+    }
+    return { params: { curso, item }, props: { entrada } };
+  });
+}
+
+const { entrada } = Astro.props;
+const { Content } = await render(entrada);
+const { titulo, curso, tema, resumen, programas, looker } = entrada.data;
+---
+
+<Base titulo={titulo} descripcion={resumen ?? `${tema} · ${curso}`}>
+  <article class="seccion">
+    <p class="tenue">
+      <a href={ruta(`/material/${slugCurso(curso)}/`)}>← {curso}</a> · {tema}
+    </p>
+    <h1>{titulo}</h1>
+    {resumen && <p class="lead suave">{resumen}</p>}
+    <div class="prose"><Content /></div>
+    {looker && <LookerEmbed url={looker.url} titulo={titulo} captura={looker.captura} />}
+    {programas.length > 0 && <CodeTabs archivos={programas} />}
+    <p><WhatsAppButton texto="Consultar por WhatsApp" /></p>
+  </article>
+</Base>

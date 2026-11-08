@@ -1,5 +1,11 @@
 import { getCollection } from "astro:content";
+import type { MaterialItem } from "./schemas";
 import type { Item } from "./selectors";
+
+/** Todo el material publicado, con su id (carpeta-curso/archivo). */
+export async function materialItems(): Promise<MaterialItem[]> {
+  return (await getCollection("material")).map((e) => ({ ...e.data, id: e.id }));
+}
 
 /** Une servicios y material en una sola lista de `Item` para Novedades y Destacados. */
 export async function todasLasEntradas(): Promise<Item[]> {

@@ -1,0 +1,32 @@
+---
+import Base from "../../layouts/Base.astro";
+import { materialItems } from "../../lib/entradas";
+import { agruparMaterial } from "../../lib/material";
+import { ruta } from "../../lib/url";
+
+const cursos = agruparMaterial(await materialItems());
+---
+
+<Base titulo="Material" descripcion="Material de enseñanza por curso y tema: clases, scripts y dashboards.">
+  <section class="seccion">
+    <h1>Material</h1>
+    <p class="lead suave">Clases, scripts y dashboards organizados por curso y tema.</p>
+    {
+      cursos.length > 0 ? (
+        <div class="tarjetas">
+          {cursos.map((c) => (
+            <a class="tarjeta" href={ruta(`/material/${c.slug}/`)}>
+              <span class="etiqueta">Curso</span>
+              <h3>{c.nombre}</h3>
+              <span class="tenue">
+                {c.temas.length} {c.temas.length === 1 ? "tema" : "temas"}
+              </span>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <p class="suave">Próximamente.</p>
+      )
+    }
+  </section>
+</Base>
