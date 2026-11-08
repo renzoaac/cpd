@@ -108,6 +108,10 @@ p + p { margin-top: 12px; }
 .prose h2, .prose h3 { margin-top: 24px; }
 .prose ul, .prose ol { padding-left: 1.4rem; }
 
+/* Contacto */
+.lista-contacto { list-style: none; }
+.lista-contacto li { padding: 8px 0; }
+
 /* Material */
 .tema { margin-top: 26px; }
 .lista-items { list-style: none; }

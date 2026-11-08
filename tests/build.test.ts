@@ -2,6 +2,7 @@ import { execSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
+import { SITE } from "../src/config/site";
 
 const RAIZ = process.cwd();
 const DIST = join(RAIZ, "dist");
@@ -87,6 +88,29 @@ describe("Material (sin contenido publicado)", () => {
     expect(html).toContain("Material");
     expect(html).toContain("Próximamente");
     expect(html).not.toMatch(/undefined|null/);
+  });
+});
+
+describe("Contacto y metadatos", () => {
+  const contacto = () => leerPagina("contacto/index.html");
+
+  it("enlaza a YouTube, LinkedIn y WhatsApp", () => {
+    expect(contacto()).toContain("https://www.youtube.com/@cpdperu");
+    expect(contacto()).toContain("https://www.linkedin.com/in/renzoaac/");
+    expect(contacto()).toMatch(/class="btn btn-wa"[^>]*>|href="https:\/\/wa\.me\/51946109523/);
+    expect(contacto()).toContain("+51946109523");
+  });
+
+  it("declara el idioma, el canonical y las etiquetas Open Graph", () => {
+    const html = contacto();
+    expect(html).toMatch(/<html[^>]*lang="es"/);
+    expect(html).toContain(`<link rel="canonical" href="${SITE.siteUrl}/contacto/"`);
+    expect(html).toContain('property="og:title"');
+    expect(html).toContain('property="og:description"');
+  });
+
+  it("genera el mapa del sitio", () => {
+    expect(existsSync(join(DIST, "sitemap-index.xml"))).toBe(true);
   });
 });
 

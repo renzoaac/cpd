@@ -1,0 +1,22 @@
+---
+import Base from "../layouts/Base.astro";
+import WhatsAppButton from "../components/WhatsAppButton.astro";
+import { SITE } from "../config/site";
+---
+
+<Base titulo="Contacto" descripcion="Escríbenos por WhatsApp para consultar sobre asesoría, procesamiento de datos o cursos.">
+  <section class="seccion">
+    <h1>Contacto</h1>
+    <p class="lead suave">La forma más rápida de contactarme es por WhatsApp.</p>
+    <p><WhatsAppButton /></p>
+    <p class="tenue">WhatsApp: {SITE.whatsappNumber}</p>
+  </section>
+
+  <section class="seccion">
+    <h2>Redes</h2>
+    <ul class="lista-contacto">
+      <li><a href={SITE.youtube} target="_blank" rel="noopener">YouTube · @cpdperu</a></li>
+      <li><a href={SITE.linkedin} target="_blank" rel="noopener">LinkedIn · {SITE.docente}</a></li>
+    </ul>
+  </section>
+</Base>
