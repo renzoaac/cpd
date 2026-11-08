@@ -1,0 +1,26 @@
+---
+import { ruta } from "../lib/url";
+
+interface Props {
+  url: string;
+  titulo: string;
+  captura?: string;
+}
+const { url, titulo, captura } = Astro.props;
+const srcCaptura = captura && (/^https?:/.test(captura) ? captura : ruta(captura));
+---
+
+<figure class="looker">
+  <iframe src={url} title={titulo} loading="lazy" allowfullscreen></iframe>
+  <figcaption>
+    <a href={url} target="_blank" rel="noopener">Abrir el dashboard en una pestaña nueva</a>
+  </figcaption>
+  {
+    srcCaptura && (
+      <details class="captura">
+        <summary>Ver captura del dashboard</summary>
+        <img src={srcCaptura} alt={`Captura del dashboard: ${titulo}`} loading="lazy" />
+      </details>
+    )
+  }
+</figure>

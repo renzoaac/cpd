@@ -1,0 +1,72 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Tarjeta from "../../components/Tarjeta.astro";
+import WhatsAppButton from "../../components/WhatsAppButton.astro";
+import { SITE } from "../../config/site";
+import { ruta } from "../../lib/url";
+
+const servicios = [
+  {
+    titulo: "Asesoría en modelado y estimación econométrica",
+    texto: "Para tesis de pregrado, maestría y doctorado.",
+    principal: true,
+  },
+  { titulo: "Procesamiento y análisis de datos", texto: "Limpieza, construcción de bases y estimaciones puntuales." },
+  { titulo: "Cursos de software econométrico", texto: "R, Python, Stata y Looker Studio." },
+];
+
+const temas = (await getCollection("servicios")).sort(
+  (a, b) => (a.data.orden ?? 999) - (b.data.orden ?? 999) || b.data.fecha.getTime() - a.data.fecha.getTime(),
+);
+const parrafosBio = SITE.bio.split("\n\n");
+---
+
+<Base titulo="Servicios" descripcion="Asesoría de tesis, procesamiento de datos y cursos de software econométrico.">
+  <section class="seccion">
+    <h1>Servicios</h1>
+    <div class="servicios">
+      {
+        servicios.map((s) => (
+          <div class:list={["servicio", { "servicio-principal": s.principal }]}>
+            <h3>{s.titulo}</h3>
+            <p class="suave">{s.texto}</p>
+          </div>
+        ))
+      }
+    </div>
+    <p><WhatsAppButton /></p>
+  </section>
+
+  <section class="seccion">
+    <h2>Casos y análisis</h2>
+    {
+      temas.length > 0 ? (
+        <div class="tarjetas">
+          {temas.map((e) => (
+            <Tarjeta
+              item={{
+                titulo: e.data.titulo,
+                href: ruta(`/servicios/${e.id}/`),
+                tipo: "servicio",
+                fecha: e.data.fecha,
+                destacado: e.data.destacado,
+                resumen: e.data.resumen,
+              }}
+            />
+          ))}
+        </div>
+      ) : (
+        <p class="suave">Próximamente.</p>
+      )
+    }
+  </section>
+
+  <section class="seccion presentacion">
+    <img src={ruta(SITE.fotoSrc)} alt={`Foto de ${SITE.docente}`} width="452" height="337" loading="lazy" />
+    <div>
+      <h2>{SITE.docente}</h2>
+      {parrafosBio.map((p) => <p class="suave">{p}</p>)}
+    </div>
+  </section>
+</Base>

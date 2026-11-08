@@ -12,9 +12,22 @@ export function crearCargadorCodigo(archivos: Record<string, string>): (ruta: st
   };
 }
 
-export const loadCode = crearCargadorCodigo(
-  import.meta.glob("/src/code/**/*", { query: "?raw", import: "default", eager: true }) as Record<string, string>,
-);
+/** Todos los archivos de src/code/ (contenido en texto). */
+export const ARCHIVOS_CODIGO = import.meta.glob("/src/code/**/*", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+}) as Record<string, string>;
+
+export const loadCode = crearCargadorCodigo(ARCHIVOS_CODIGO);
+
+/** Rutas estáticas para servir cada archivo de código como descarga (ignora archivos ocultos). */
+export function rutasEstaticas(archivos: Record<string, string>) {
+  return Object.entries(archivos)
+    .map(([clave, contenido]) => ({ ruta: clave.replace(/^\/?src\/code\//, ""), contenido }))
+    .filter(({ ruta }) => !ruta.split("/").some((parte) => parte.startsWith(".")))
+    .map(({ ruta, contenido }) => ({ params: { ruta }, props: { contenido } }));
+}
 
 /** Lenguaje de resaltado (Shiki) para cada programa; texto plano si no hay gramática propia. */
 export function lenguajeShiki(programa: Programa): string {

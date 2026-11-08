@@ -1,5 +1,16 @@
 import { describe, expect, it } from "vitest";
-import { crearCargadorCodigo, lenguajeShiki } from "../src/lib/code";
+import { crearCargadorCodigo, lenguajeShiki, rutasEstaticas } from "../src/lib/code";
+
+describe("rutasEstaticas", () => {
+  it("genera una ruta de descarga por archivo e ignora los archivos ocultos", () => {
+    const rutas = rutasEstaticas({ "/src/code/t/a.R": "x", "/src/code/.gitkeep": "" });
+    expect(rutas).toEqual([{ params: { ruta: "t/a.R" }, props: { contenido: "x" } }]);
+  });
+
+  it("devuelve lista vacía si no hay código", () => {
+    expect(rutasEstaticas({})).toEqual([]);
+  });
+});
 
 describe("crearCargadorCodigo", () => {
   const carga = crearCargadorCodigo({ "/src/code/a/b.R": "x <- 1", "/src/code/c.do": "reg y x" });

@@ -1,0 +1,59 @@
+---
+import { Code } from "astro:components";
+import { lenguajeShiki, loadCode } from "../lib/code";
+import type { Programa } from "../lib/schemas";
+import { ruta } from "../lib/url";
+
+interface Props {
+  archivos: { programa: Programa; archivo: string }[];
+  /** Solo para pruebas: permite inyectar el origen del código. */
+  cargar?: (ruta: string) => string;
+}
+const { archivos, cargar = loadCode } = Astro.props;
+
+// Si un archivo falta, la compilación falla aquí con un mensaje claro.
+const paneles = archivos.map((a) => ({ ...a, codigo: cargar(a.archivo) }));
+---
+
+<div class="tabs" data-tabs>
+  {
+    paneles.length > 1 && (
+      <div class="tab-lista" role="tablist">
+        {paneles.map((p, i) => (
+          <button type="button" role="tab" aria-selected={i === 0 ? "true" : "false"}>
+            {p.programa}
+          </button>
+        ))}
+      </div>
+    )
+  }
+  {
+    paneles.map((p) => (
+      <div class="tab-panel" role="tabpanel">
+        <div class="tab-cabecera">
+          <span class="tenue">{p.archivo}</span>
+          <a href={ruta(`/codigo/${p.archivo}`)} download>
+            Descargar
+          </a>
+        </div>
+        <Code code={p.codigo} lang={lenguajeShiki(p.programa) as any} />
+      </div>
+    ))
+  }
+</div>
+
+<script>
+  // Sin JavaScript se ven todos los paneles apilados; con JavaScript, uno a la vez.
+  document.querySelectorAll<HTMLElement>("[data-tabs]").forEach((raiz) => {
+    const botones = raiz.querySelectorAll<HTMLButtonElement>('[role="tab"]');
+    const paneles = raiz.querySelectorAll<HTMLElement>('[role="tabpanel"]');
+    if (botones.length === 0) return;
+    raiz.classList.add("con-js");
+    const activar = (indice: number) => {
+      botones.forEach((b, i) => b.setAttribute("aria-selected", String(i === indice)));
+      paneles.forEach((p, i) => p.classList.toggle("activo", i === indice));
+    };
+    botones.forEach((b, i) => b.addEventListener("click", () => activar(i)));
+    activar(0);
+  });
+</script>

@@ -56,6 +56,31 @@ describe("Inicio (sin contenido publicado)", () => {
   });
 });
 
+describe("Servicios (sin contenido publicado)", () => {
+  const html = () => leerPagina("servicios/index.html");
+
+  it("lista los tres servicios en orden de importancia", () => {
+    const h = html();
+    const a = h.indexOf("Asesoría en modelado y estimación econométrica");
+    const b = h.indexOf("Procesamiento y análisis de datos");
+    const c = h.indexOf("Cursos de software econométrico");
+    expect(a).toBeGreaterThan(-1);
+    expect(b).toBeGreaterThan(a);
+    expect(c).toBeGreaterThan(b);
+  });
+
+  it("incluye la presentación del docente con foto y biografía", () => {
+    expect(html()).toContain("Renzo Alvarez");
+    expect(html()).toContain("Microeconometría Aplicada");
+    expect(html()).toMatch(/<img[^>]*foto-renzo\.png/);
+  });
+
+  it("indica 'Próximamente' mientras no haya temas y no muestra 'undefined'", () => {
+    expect(html()).toContain("Próximamente");
+    expect(html()).not.toMatch(/undefined|null/);
+  });
+});
+
 describe("estructura común de todas las páginas", () => {
   it("la página 404 existe", () => {
     expect(existsSync(join(DIST, "404.html"))).toBe(true);
