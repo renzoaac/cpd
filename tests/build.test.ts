@@ -2,7 +2,7 @@ import { execSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
-import { SITE } from "../src/config/site";
+import { PENDIENTE, SITE } from "../src/config/site";
 
 const RAIZ = process.cwd();
 const DIST = join(RAIZ, "dist");
@@ -48,15 +48,21 @@ describe("Inicio (sin contenido publicado)", () => {
 
   it("la línea de confianza no inventa años de experiencia", () => {
     expect(html()).toContain("Docente universitario");
-    expect(html()).not.toContain("años de experiencia");
+    if (SITE.anioInicio === null) {
+      expect(html()).not.toContain("años de experiencia");
+    } else {
+      const anios = new Date().getFullYear() - SITE.anioInicio;
+      expect(html()).toContain(`${anios} años de experiencia`);
+    }
   });
 
   it("separa con espacios la línea de confianza y el enlace a YouTube", () => {
-    expect(html()).toMatch(/Docente universitario\s·\s<a[^>]*youtube/);
+    expect(html()).toMatch(/(universitario|experiencia)\s·\s<a[^>]*youtube/);
   });
 
-  it("usa un título neutro mientras el héroe esté pendiente", () => {
-    expect(html()).toMatch(/<h1[^>]*>\s*Comunidad para el Desarrollo/);
+  it("usa el título del héroe, o uno neutro mientras esté pendiente, sin mostrar 'PENDIENTE'", () => {
+    const esperado = SITE.heroTitulo === PENDIENTE ? SITE.nombre : SITE.heroTitulo;
+    expect(html()).toMatch(new RegExp(`<h1[^>]*>\\s*${esperado}`));
     expect(html()).not.toContain("PENDIENTE");
   });
 });

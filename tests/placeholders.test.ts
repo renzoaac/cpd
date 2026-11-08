@@ -11,8 +11,9 @@ const completa: SiteConfig = {
 };
 
 describe("findPlaceholders", () => {
-  it("lista los datos que aún están pendientes en la config real", () => {
-    expect(findPlaceholders(SITE)).toEqual(["heroTitulo", "heroBajada", "anioInicio"]);
+  it("lista los datos pendientes en el orden de la interfaz", () => {
+    const parcial = { ...SITE, heroTitulo: PENDIENTE, heroBajada: PENDIENTE, anioInicio: null };
+    expect(findPlaceholders(parcial)).toEqual(["heroTitulo", "heroBajada", "anioInicio"]);
   });
 
   it("devuelve lista vacía con la config completa", () => {
@@ -26,7 +27,7 @@ describe("findPlaceholders", () => {
 
 describe("assertProductionReady", () => {
   it("lanza un error que nombra las claves pendientes", () => {
-    expect(() => assertProductionReady(SITE)).toThrow(/heroTitulo/);
+    expect(() => assertProductionReady({ ...completa, heroTitulo: PENDIENTE })).toThrow(/heroTitulo/);
   });
 
   it("no lanza con la config completa", () => {
@@ -35,15 +36,24 @@ describe("assertProductionReady", () => {
 });
 
 describe("scripts/check-production.mjs", () => {
-  it("termina con código 1 y nombra los datos pendientes con la config por defecto", () => {
+  // El resultado depende de si src/config/site.ts ya tiene todos los datos reales.
+  const pendientes = findPlaceholders(SITE);
+
+  it("coincide con el estado de la config real: falla nombrando lo pendiente o termina bien", () => {
     let error: any;
+    let salida = "";
     try {
-      execFileSync(process.execPath, ["scripts/check-production.mjs"], { stdio: "pipe" });
+      salida = execFileSync(process.execPath, ["scripts/check-production.mjs"], { stdio: "pipe" }).toString();
     } catch (e) {
       error = e;
     }
-    expect(error, "el script debía fallar").toBeDefined();
-    expect(error.status).toBe(1);
-    expect(error.stderr.toString()).toMatch(/faltan datos[\s\S]*heroTitulo/);
+    if (pendientes.length > 0) {
+      expect(error, "el script debía fallar").toBeDefined();
+      expect(error.status).toBe(1);
+      expect(error.stderr.toString()).toMatch(new RegExp(`faltan datos[\\s\\S]*${pendientes[0]}`));
+    } else {
+      expect(error).toBeUndefined();
+      expect(salida).toContain("lista para producción");
+    }
   });
 });
