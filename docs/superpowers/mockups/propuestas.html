@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propuestas de estilo · CDP</title>
+<style>
+  :root { --bg:#f4f4f2; --ink:#111; --mut:#666; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); padding:32px 16px 80px; }
+  .wrap { max-width:1040px; margin:0 auto; }
+  h1 { font-size:22px; margin-bottom:6px; }
+  .intro { color:var(--mut); margin-bottom:32px; max-width:70ch; }
+  .prop { margin-bottom:56px; }
+  .tag { display:flex; align-items:baseline; gap:12px; margin-bottom:10px; }
+  .tag b { font-size:13px; letter-spacing:.08em; text-transform:uppercase; background:#111; color:#fff; padding:3px 10px; border-radius:3px; }
+  .tag span { color:var(--mut); font-size:14px; }
+  .frame { border:1px solid #cfcfcb; border-radius:8px; overflow:hidden; box-shadow:0 1px 0 rgba(0,0,0,.04); }
+  .bar { background:#e6e6e2; padding:7px 12px; font-size:12px; color:#777; border-bottom:1px solid #cfcfcb; }
+  img { display:block; }
+  a { color:inherit; }
+
+  /* ---------- A: Editorial claro ---------- */
+  .A { background:#fff; color:#111; font-family:Georgia,"Times New Roman",serif; }
+  .A nav { display:flex; justify-content:space-between; align-items:center; padding:20px 40px; border-bottom:1px solid #111; font-family:system-ui,sans-serif; font-size:14px; }
+  .A nav img { height:44px; }
+  .A nav ul { display:flex; gap:28px; list-style:none; }
+  .A .hero { padding:72px 40px 56px; max-width:820px; }
+  .A .kick { font:600 12px system-ui,sans-serif; letter-spacing:.14em; text-transform:uppercase; color:#555; margin-bottom:18px; }
+  .A h2 { font-size:44px; line-height:1.12; font-weight:700; margin-bottom:18px; }
+  .A .lead { font-size:19px; color:#333; max-width:56ch; margin-bottom:28px; }
+  .A .btn { display:inline-block; background:#111; color:#fff; font:600 15px system-ui,sans-serif; padding:13px 22px; text-decoration:none; }
+  .A .btn.ghost { background:none; color:#111; border:1px solid #111; margin-left:10px; }
+  .A .sec { padding:40px; border-top:1px solid #ddd; }
+  .A .sec h3 { font:600 12px system-ui,sans-serif; letter-spacing:.14em; text-transform:uppercase; color:#555; margin-bottom:22px; }
+  .A .rows { max-width:820px; }
+  .A .row { display:grid; grid-template-columns:48px 1fr; gap:8px; padding:16px 0; border-bottom:1px solid #e5e5e5; }
+  .A .row i { font-style:normal; color:#888; font-family:ui-monospace,Consolas,monospace; font-size:14px; padding-top:4px; }
+  .A .row h4 { font-size:20px; margin-bottom:2px; }
+  .A .row p { color:#555; font-size:16px; }
+
+  /* ---------- B: Oscuro sobrio ---------- */
+  .B { background:#0b0b0c; color:#ececec; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; }
+  .B nav { display:flex; justify-content:space-between; align-items:center; padding:20px 40px; border-bottom:1px solid #26262a; font-size:14px; color:#bbb; }
+  .B nav img { height:44px; filter:invert(1); }
+  .B nav ul { display:flex; gap:28px; list-style:none; }
+  .B .hero { padding:88px 40px 64px; text-align:center; }
+  .B .hero img { height:96px; margin:0 auto 28px; filter:invert(1); }
+  .B h2 { font-size:42px; line-height:1.15; font-weight:700; letter-spacing:-.01em; margin-bottom:16px; }
+  .B .lead { color:#a8a8ad; font-size:18px; max-width:54ch; margin:0 auto 30px; }
+  .B .btn { display:inline-block; background:#fff; color:#0b0b0c; font-weight:600; padding:13px 24px; border-radius:6px; text-decoration:none; }
+  .B .btn.ghost { background:none; color:#fff; border:1px solid #3a3a40; margin-left:10px; }
+  .B .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:#26262a; border-top:1px solid #26262a; border-bottom:1px solid #26262a; }
+  .B .cell { background:#0b0b0c; padding:30px 28px; }
+  .B .cell small { color:#7d7d83; font:12px ui-monospace,Consolas,monospace; }
+  .B .cell h4 { font-size:19px; margin:8px 0 6px; }
+  .B .cell p { color:#9a9aa0; font-size:15px; }
+  .B .foot { padding:28px 40px; display:flex; justify-content:space-between; color:#7d7d83; font-size:14px; }
+
+  /* ---------- C: Laboratorio de datos ---------- */
+  .C { background:#f7f8f9; color:#14202b; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; }
+  .C nav { display:flex; justify-content:space-between; align-items:center; padding:18px 40px; background:#fff; border-bottom:1px solid #dde2e7; font-size:14px; }
+  .C nav img { height:40px; }
+  .C nav ul { display:flex; gap:26px; list-style:none; color:#43525f; }
+  .C .hero { display:grid; grid-template-columns:1.1fr 1fr; gap:36px; padding:56px 40px; align-items:center; }
+  .C h2 { font-size:38px; line-height:1.15; margin-bottom:14px; }
+  .C .lead { color:#43525f; font-size:17px; margin-bottom:24px; }
+  .C .btn { display:inline-block; background:#14202b; color:#fff; font-weight:600; padding:12px 22px; border-radius:6px; text-decoration:none; }
+  .C pre { background:#14202b; color:#cfe3f2; font:13px/1.6 ui-monospace,Consolas,monospace; padding:20px; border-radius:8px; overflow:auto; }
+  .C pre .c { color:#7f98ad; } .C pre .k { color:#e8b96a; }
+  .C .tools { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; padding:8px 40px 20px; }
+  .C .tool { background:#fff; border:1px solid #dde2e7; border-radius:8px; padding:18px; }
+  .C .tool b { display:block; font-size:17px; margin-bottom:4px; }
+  .C .tool span { color:#5b6b78; font-size:14px; }
+  .C .svc { padding:20px 40px 44px; display:grid; grid-template-columns:1.4fr 1fr; gap:14px; }
+  .C .svc div { background:#fff; border:1px solid #dde2e7; border-radius:8px; padding:20px; }
+  .C .svc div:first-child { border-left:4px solid #14202b; }
+  .C .svc h4 { margin-bottom:4px; font-size:18px; }
+  .C .svc p { color:#5b6b78; font-size:15px; }
+
+  .note { margin-top:10px; color:var(--mut); font-size:14px; }
+  @media (max-width:760px){
+    .A nav ul,.B nav ul,.C nav ul{display:none}
+    .A h2,.B h2,.C h2{font-size:30px}
+    .B .grid,.C .hero,.C .tools,.C .svc{grid-template-columns:1fr}
+    .A .hero,.A .sec,.B .hero,.C .hero{padding-left:20px;padding-right:20px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Tres direcciones de estilo para Comunidad para el Desarrollo</h1>
+  <p class="intro">Son maquetas de la página de inicio con textos de ejemplo. Los textos entre corchetes son provisionales. No hay animaciones en ninguna: solo cambia el tono visual. Dime cuál se acerca más a lo que imaginas, o qué mezclarías de cada una.</p>
+
+  <!-- A -->
+  <section class="prop">
+    <div class="tag"><b>A</b><span>Editorial claro · sobrio, parecido a un artículo académico</span></div>
+    <div class="frame"><div class="bar">cdp · inicio</div>
+    <div class="A">
+      <nav><img src="logo-completo.jpg" alt="Comunidad para el Desarrollo"><ul><li>Servicios</li><li>Material</li><li>Sobre el profesor</li><li>Contacto</li></ul></nav>
+      <div class="hero">
+        <div class="kick">Econometría aplicada · Investigación</div>
+        <h2>[Rigor en el modelado, claridad en los resultados.]</h2>
+        <p class="lead">[Asesoría para tesis y trabajos de investigación: del planteamiento del modelo a la estimación y la interpretación.]</p>
+        <a class="btn" href="#">Escribir por WhatsApp</a><a class="btn ghost" href="#">Ver material</a>
+      </div>
+      <div class="sec"><h3>Servicios</h3><div class="rows">
+        <div class="row"><i>01</i><div><h4>Asesoría en modelado y estimación econométrica</h4><p>Para tesis de pregrado, maestría y doctorado.</p></div></div>
+        <div class="row"><i>02</i><div><h4>Procesamiento y análisis de datos</h4><p>Limpieza, construcción de bases y estimaciones puntuales.</p></div></div>
+        <div class="row"><i>03</i><div><h4>Cursos de software econométrico</h4><p>R, Python, Stata y Looker Studio.</p></div></div>
+      </div></div>
+    </div></div>
+    <p class="note">Transmite seriedad por la numeración y la tipografía con serifa, como los tutoriales que te gustaron. Es la más austera.</p>
+  </section>
+
+  <!-- B -->
+  <section class="prop">
+    <div class="tag"><b>B</b><span>Oscuro sobrio · hace resaltar tu logo blanco</span></div>
+    <div class="frame"><div class="bar">cdp · inicio</div>
+    <div class="B">
+      <nav><img src="logo-completo.jpg" alt="Comunidad para el Desarrollo"><ul><li>Servicios</li><li>Material</li><li>Sobre el profesor</li><li>Contacto</li></ul></nav>
+      <div class="hero">
+        <img src="isotipo.png" alt="">
+        <h2>[Econometría aplicada, explicada con rigor.]</h2>
+        <p class="lead">[Asesoría de investigación, procesamiento de datos y cursos de software econométrico.]</p>
+        <a class="btn" href="#">Escribir por WhatsApp</a><a class="btn ghost" href="#">Ver material</a>
+      </div>
+      <div class="grid">
+        <div class="cell"><small>01</small><h4>Asesoría de tesis</h4><p>Modelado y estimación econométrica.</p></div>
+        <div class="cell"><small>02</small><h4>Procesamiento de datos</h4><p>Bases limpias y estimaciones puntuales.</p></div>
+        <div class="cell"><small>03</small><h4>Cursos</h4><p>R, Python, Stata y Looker Studio.</p></div>
+      </div>
+      <div class="foot"><span>Comunidad para el Desarrollo</span><span>YouTube · LinkedIn</span></div>
+    </div></div>
+    <p class="note">La más impactante a primera vista, con un solo color. Ojo: los dashboards y capturas claras contrastan mucho sobre fondo negro.</p>
+  </section>
+
+  <!-- C -->
+  <section class="prop">
+    <div class="tag"><b>C</b><span>Laboratorio de datos · muestra el trabajo desde el inicio</span></div>
+    <div class="frame"><div class="bar">cdp · inicio</div>
+    <div class="C">
+      <nav><img src="logo-completo.jpg" alt="Comunidad para el Desarrollo"><ul><li>Servicios</li><li>Material</li><li>Sobre el profesor</li><li>Contacto</li></ul></nav>
+      <div class="hero">
+        <div>
+          <h2>[Del dato al modelo, con método.]</h2>
+          <p class="lead">[Asesoría econométrica para tesis, análisis de datos y cursos de software.]</p>
+          <a class="btn" href="#">Escribir por WhatsApp</a>
+        </div>
+<pre><span class="c"># Ejemplo ilustrativo de código</span>
+<span class="k">library</span>(fixest)
+modelo &lt;- <span class="k">feols</span>(
+  y ~ x1 + x2 | id + año,
+  data = base, cluster = ~id
+)
+<span class="k">etable</span>(modelo)</pre>
+      </div>
+      <div class="tools">
+        <div class="tool"><b>R</b><span>scripts y ejemplos</span></div>
+        <div class="tool"><b>Python</b><span>análisis y modelos</span></div>
+        <div class="tool"><b>Stata</b><span>do-files y tutoriales</span></div>
+        <div class="tool"><b>Looker Studio</b><span>dashboards</span></div>
+      </div>
+      <div class="svc">
+        <div><h4>Asesoría de modelado y estimación</h4><p>Servicio principal, para tesis.</p></div>
+        <div><h4>Procesamiento de datos</h4><p>Tareas puntuales.</p></div>
+      </div>
+    </div></div>
+    <p class="note">Enseña de inmediato que dominas las herramientas. Es la que más se parece a una vitrina de trabajos, pero depende de tener ejemplos listos.</p>
+  </section>
+</div>
+</body>
+</html>
