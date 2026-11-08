@@ -51,6 +51,10 @@ describe("Inicio (sin contenido publicado)", () => {
     expect(html()).not.toContain("años de experiencia");
   });
 
+  it("separa con espacios la línea de confianza y el enlace a YouTube", () => {
+    expect(html()).toMatch(/Docente universitario\s·\s<a[^>]*youtube/);
+  });
+
   it("usa un título neutro mientras el héroe esté pendiente", () => {
     expect(html()).toMatch(/<h1[^>]*>\s*Comunidad para el Desarrollo/);
     expect(html()).not.toContain("PENDIENTE");

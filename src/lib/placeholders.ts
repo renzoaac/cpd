@@ -1,4 +1,5 @@
-import { PENDIENTE, type SiteConfig } from "../config/site";
+// Con extensión .ts: este módulo también lo ejecuta Node directamente desde scripts/check-production.mjs.
+import { PENDIENTE, type SiteConfig } from "../config/site.ts";
 
 /** Claves de la config con valor "PENDIENTE" o null, en el orden de la interfaz. */
 export function findPlaceholders(cfg: SiteConfig): string[] {

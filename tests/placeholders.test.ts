@@ -35,9 +35,15 @@ describe("assertProductionReady", () => {
 });
 
 describe("scripts/check-production.mjs", () => {
-  it("termina con código distinto de 0 con la config por defecto", () => {
-    expect(() =>
-      execFileSync(process.execPath, ["scripts/check-production.mjs"], { stdio: "pipe" }),
-    ).toThrow();
+  it("termina con código 1 y nombra los datos pendientes con la config por defecto", () => {
+    let error: any;
+    try {
+      execFileSync(process.execPath, ["scripts/check-production.mjs"], { stdio: "pipe" });
+    } catch (e) {
+      error = e;
+    }
+    expect(error, "el script debía fallar").toBeDefined();
+    expect(error.status).toBe(1);
+    expect(error.stderr.toString()).toMatch(/faltan datos[\s\S]*heroTitulo/);
   });
 });
