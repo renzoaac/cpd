@@ -40,8 +40,8 @@ describe("servicioSchema", () => {
 });
 
 describe("materialSchema", () => {
-  it("acepta clase, script y dashboard", () => {
-    for (const tipo of ["clase", "script", "dashboard"]) {
+  it("acepta clase, script, dashboard y aviso de curso", () => {
+    for (const tipo of ["clase", "script", "dashboard", "aviso"]) {
       expect(materialSchema.safeParse({ ...materialBase, tipo }).success, tipo).toBe(true);
     }
   });

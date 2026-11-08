@@ -46,7 +46,7 @@ Archivo: `src/content/material/<curso>/<archivo>.mdx`, donde `<curso>` es el nom
 titulo: "Regresión lineal: clase 1"
 curso: "Econometría I"
 tema: "Regresión lineal"
-tipo: "clase"            # clase | script | dashboard
+tipo: "clase"            # clase | script | dashboard | aviso (aviso de curso)
 fecha: 2026-11-15
 destacado: false
 orden: 1                 # opcional

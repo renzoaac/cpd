@@ -10,7 +10,7 @@ export async function getStaticPaths() {
 }
 
 const { curso } = Astro.props;
-const etiquetas = { clase: "Clase", script: "Script", dashboard: "Dashboard" } as const;
+const etiquetas = { clase: "Clase", script: "Script", dashboard: "Dashboard", aviso: "Aviso" } as const;
 ---
 
 <Base titulo={curso.nombre} descripcion={`Material del curso ${curso.nombre}.`}>

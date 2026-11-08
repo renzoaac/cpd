@@ -7,7 +7,13 @@ interface Props {
 }
 const { item, grande = false } = Astro.props;
 
-const etiquetas = { servicio: "Servicio", clase: "Clase", script: "Script", dashboard: "Dashboard" } as const;
+const etiquetas = {
+  servicio: "Servicio",
+  clase: "Clase",
+  script: "Script",
+  dashboard: "Dashboard",
+  aviso: "Aviso",
+} as const;
 const fecha = item.fecha.toLocaleDateString("es-PE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 ---
 

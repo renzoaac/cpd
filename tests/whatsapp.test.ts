@@ -22,6 +22,17 @@ describe("whatsappHref", () => {
     expect(whatsappHref(PENDIENTE, m)).toBe("#whatsapp-pendiente");
   });
 
+  it("acepta paréntesis, guiones y el prefijo internacional 00", () => {
+    const esperado = `https://wa.me/51946109523?text=${encodeURIComponent(m)}`;
+    expect(whatsappHref("(+51) 946-109-523", m)).toBe(esperado);
+    expect(whatsappHref("0051946109523", m)).toBe(esperado);
+  });
+
+  it("rechaza un número local sin código de país, que generaría un enlace roto", () => {
+    expect(() => whatsappHref("946 109 523", m)).toThrow(/código de país/);
+    expect(() => whatsappHref("946109523", m)).toThrow(/inválido/);
+  });
+
   it("falla con un mensaje claro si el número es inválido", () => {
     expect(() => whatsappHref("abc", m)).toThrow(/inválido/);
     expect(() => whatsappHref("123", m)).toThrow(/inválido/);

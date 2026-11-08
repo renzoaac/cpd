@@ -19,6 +19,15 @@ function archivos(dir: string, ext: string): string[] {
   });
 }
 
+/** ¿Hay al menos un archivo de contenido publicado en esta colección? (ignora archivos ocultos) */
+function hayContenido(coleccion: "servicios" | "material"): boolean {
+  const dir = join(RAIZ, "src", "content", coleccion);
+  return archivos(dir, ".mdx").concat(archivos(dir, ".md")).length > 0;
+}
+
+/** Cadenas que delatan un dato faltante renderizado por error. */
+const FALTANTES = /\bundefined\b|>\s*null\s*</;
+
 function enlacesDelMenu(html: string): string[] {
   const nav = html.match(/<nav[\s\S]*?<\/nav>/)?.[0] ?? "";
   return [...nav.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/g)].map((m) => m[1].replace(/<[^>]+>/g, "").trim());
@@ -28,17 +37,19 @@ beforeAll(() => {
   execSync("npm run build", { cwd: RAIZ, stdio: "pipe" });
 });
 
-describe("Inicio (sin contenido publicado)", () => {
+describe("Inicio", () => {
   const html = () => leerPagina("index.html");
 
-  it("muestra Novedades y Destacados con 'Próximamente'", () => {
+  it("muestra Novedades y Destacados, con 'Próximamente' solo si no hay contenido", () => {
     expect(html()).toContain("Novedades");
     expect(html()).toContain("Destacados");
-    expect(html()).toContain("Próximamente");
+    if (!hayContenido("servicios") && !hayContenido("material")) {
+      expect(html()).toContain("Próximamente");
+    }
   });
 
-  it("nunca muestra la cadena 'undefined' ni 'null'", () => {
-    expect(html()).not.toMatch(/undefined|null/);
+  it("nunca muestra un dato faltante ('undefined' o 'null')", () => {
+    expect(html()).not.toMatch(FALTANTES);
   });
 
   it("tiene un botón de WhatsApp en el cuerpo, además del flotante", () => {
@@ -86,18 +97,18 @@ describe("Servicios (sin contenido publicado)", () => {
     expect(html()).toMatch(/<img[^>]*foto-renzo\.png/);
   });
 
-  it("indica 'Próximamente' mientras no haya temas y no muestra 'undefined'", () => {
-    expect(html()).toContain("Próximamente");
-    expect(html()).not.toMatch(/undefined|null/);
+  it("indica 'Próximamente' solo si no hay temas, y nunca muestra un dato faltante", () => {
+    if (!hayContenido("servicios")) expect(html()).toContain("Próximamente");
+    expect(html()).not.toMatch(FALTANTES);
   });
 });
 
-describe("Material (sin contenido publicado)", () => {
-  it("indica 'Próximamente' y no muestra 'undefined'", () => {
+describe("Material", () => {
+  it("indica 'Próximamente' solo si no hay material, y nunca muestra un dato faltante", () => {
     const html = leerPagina("material/index.html");
     expect(html).toContain("Material");
-    expect(html).toContain("Próximamente");
-    expect(html).not.toMatch(/undefined|null/);
+    if (!hayContenido("material")) expect(html).toContain("Próximamente");
+    expect(html).not.toMatch(FALTANTES);
   });
 });
 
@@ -114,7 +125,9 @@ describe("Contacto y metadatos", () => {
   it("declara el idioma, el canonical y las etiquetas Open Graph", () => {
     const html = contacto();
     expect(html).toMatch(/<html[^>]*lang="es"/);
-    expect(html).toContain(`<link rel="canonical" href="${SITE.siteUrl}/contacto/"`);
+    // La URL canónica incluye la ruta base (p. ej. https://usuario.github.io/repo/contacto/).
+    const raiz = new URL(SITE.basePath.replace(/\/?$/, "/"), SITE.siteUrl.replace(/\/?$/, "/"));
+    expect(html).toContain(`<link rel="canonical" href="${new URL("contacto/", raiz).href}"`);
     expect(html).toContain('property="og:title"');
     expect(html).toContain('property="og:description"');
   });

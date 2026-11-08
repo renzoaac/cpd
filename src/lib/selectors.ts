@@ -1,7 +1,7 @@
 export type Item = {
   titulo: string;
   href: string;
-  tipo: "servicio" | "clase" | "script" | "dashboard";
+  tipo: "servicio" | "clase" | "script" | "dashboard" | "aviso";
   fecha: Date;
   destacado: boolean;
   resumen?: string;
