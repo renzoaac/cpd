@@ -1,5 +1,50 @@
 import { describe, expect, it } from "vitest";
-import { materialSchema, servicioSchema } from "../src/lib/schemas";
+import { investigacionSchema, materialSchema, servicioSchema } from "../src/lib/schemas";
+
+const invBase = { titulo: "Reflexión rápida", resumen: "Una idea", fecha: "2026-11-10", tipo: "reflexion" };
+
+describe("investigacionSchema", () => {
+  it("solo exige título, resumen, fecha y tipo; el resto es opcional", () => {
+    const r = investigacionSchema.parse(invBase);
+    expect(r.etiquetas).toEqual([]);
+    expect(r.programas).toEqual([]);
+    expect(r.datos).toEqual([]);
+    expect(r.destacado).toBe(false);
+    expect(r.presentacion).toBeUndefined();
+  });
+
+  it("acepta reflexión e investigación y rechaza otros tipos", () => {
+    expect(investigacionSchema.safeParse({ ...invBase, tipo: "investigacion" }).success).toBe(true);
+    expect(investigacionSchema.safeParse({ ...invBase, tipo: "articulo" }).success).toBe(false);
+  });
+
+  it("acepta una presentación de Google Slides con URL y exige URL válida", () => {
+    const slides = { formato: "slides", url: "https://docs.google.com/presentation/d/e/X/pub" };
+    expect(investigacionSchema.safeParse({ ...invBase, presentacion: slides }).success).toBe(true);
+    expect(investigacionSchema.safeParse({ ...invBase, presentacion: { formato: "slides", url: "no" } }).success).toBe(false);
+  });
+
+  it("acepta PDF y PowerPoint por nombre de archivo", () => {
+    for (const formato of ["pdf", "pptx"]) {
+      const r = investigacionSchema.safeParse({ ...invBase, presentacion: { formato, archivo: "mi-charla/x" } });
+      expect(r.success, formato).toBe(true);
+    }
+  });
+
+  it("acepta datos con archivo, título y fuente opcional, y exige el archivo", () => {
+    const ok = investigacionSchema.safeParse({ ...invBase, datos: [{ archivo: "t/a.csv", titulo: "Base", fuente: "INEI" }] });
+    expect(ok.success).toBe(true);
+    expect(investigacionSchema.safeParse({ ...invBase, datos: [{ titulo: "Base" }] }).success).toBe(false);
+  });
+});
+
+describe("etiquetas en servicios y material", () => {
+  it("son opcionales y por defecto vacías", () => {
+    expect(servicioSchema.parse({ titulo: "T", resumen: "R", fecha: "2026-11-01" }).etiquetas).toEqual([]);
+    const m = materialSchema.parse({ titulo: "C", curso: "X", tema: "Y", tipo: "clase", fecha: "2026-11-01" });
+    expect(m.etiquetas).toEqual([]);
+  });
+});
 
 const servicioBase = { titulo: "Tema", resumen: "Resumen", fecha: "2026-11-01" };
 const materialBase = { titulo: "Clase 1", curso: "Econometría I", tema: "Regresión", tipo: "clase", fecha: "2026-11-01" };

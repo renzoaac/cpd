@@ -14,7 +14,33 @@ const looker = z.object({
   captura: z.string().optional(),
 });
 
+/** Google Slides por enlace; PDF y PowerPoint por nombre de archivo dentro de public/presentaciones/. */
+const presentacion = z.discriminatedUnion("formato", [
+  z.object({ formato: z.literal("slides"), url: z.url() }),
+  z.object({ formato: z.literal("pdf"), archivo: z.string() }),
+  z.object({ formato: z.literal("pptx"), archivo: z.string() }),
+]);
+
+/** CSV o Excel dentro de public/datos/. */
+const dato = z.object({ archivo: z.string(), titulo: z.string(), fuente: z.string().optional() });
+
+const etiquetas = z.array(z.string()).default([]);
+
+export const investigacionSchema = z.object({
+  titulo: z.string(),
+  resumen: z.string(),
+  fecha: z.coerce.date(),
+  tipo: z.enum(["reflexion", "investigacion"]),
+  destacado: z.boolean().default(false),
+  etiquetas,
+  programas: z.array(programaArchivo).default([]),
+  looker: looker.optional(),
+  presentacion: presentacion.optional(),
+  datos: z.array(dato).default([]),
+});
+
 export const servicioSchema = z.object({
+  etiquetas,
   titulo: z.string(),
   resumen: z.string(),
   fecha: z.coerce.date(),
@@ -25,6 +51,7 @@ export const servicioSchema = z.object({
 });
 
 export const materialSchema = z.object({
+  etiquetas,
   titulo: z.string(),
   curso: z.string(),
   tema: z.string(),

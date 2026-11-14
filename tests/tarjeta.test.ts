@@ -38,7 +38,14 @@ describe("Tarjeta", () => {
   });
 
   it("etiqueta cada tipo de entrada", async () => {
-    for (const [tipo, etiqueta] of [["servicio", "Servicio"], ["clase", "Clase"], ["script", "Script"], ["dashboard", "Dashboard"]] as const) {
+    for (const [tipo, etiqueta] of [
+      ["servicio", "Servicio"],
+      ["clase", "Clase"],
+      ["script", "Script"],
+      ["dashboard", "Dashboard"],
+      ["reflexion", "Reflexión"],
+      ["investigacion", "Investigación"],
+    ] as const) {
       expect(await render({ ...base, tipo })).toContain(etiqueta);
     }
   });

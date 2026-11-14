@@ -1,0 +1,26 @@
+---
+import { formatoTamano, tamanoDeArchivo } from "../lib/datos";
+import { ruta } from "../lib/url";
+
+interface Props {
+  datos: { archivo: string; titulo: string; fuente?: string }[];
+  /** Solo para pruebas: permite inyectar el tamaño de los archivos. */
+  tamano?: (archivo: string) => number;
+}
+const { datos, tamano = (a: string) => tamanoDeArchivo("datos", a) } = Astro.props;
+
+const tipo = (archivo: string) => (/\.csv$/i.test(archivo) ? "CSV" : /\.xlsx?$/i.test(archivo) ? "Excel" : "Archivo");
+// Si un archivo falta, la compilación falla aquí con un mensaje claro.
+const filas = datos.map((d) => ({ ...d, tipo: tipo(d.archivo), peso: formatoTamano(tamano(d.archivo)) }));
+---
+
+<ul class="datos">
+  {
+    filas.map((d) => (
+      <li>
+        <a href={ruta(`/datos/${d.archivo}`)} download>{d.titulo}</a>
+        <span class="tenue">{d.tipo} · {d.peso}{d.fuente && ` · Fuente: ${d.fuente}`}</span>
+      </li>
+    ))
+  }
+</ul>

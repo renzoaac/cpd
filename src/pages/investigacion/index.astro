@@ -1,0 +1,38 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Tarjeta from "../../components/Tarjeta.astro";
+import { derivarRecursos } from "../../lib/filtro";
+import { ruta } from "../../lib/url";
+
+const entradas = (await getCollection("investigacion")).sort((a, b) => b.data.fecha.getTime() - a.data.fecha.getTime());
+---
+
+<Base titulo="Investigación" descripcion="Reflexiones e investigaciones con sus recursos: código, datos, presentaciones y dashboards.">
+  <section class="seccion">
+    <h1>Investigación</h1>
+    <p class="lead suave">Reflexiones e investigaciones, con el código, los datos y las presentaciones que usé.</p>
+    {
+      entradas.length > 0 ? (
+        <div class="tarjetas">
+          {entradas.map((e) => (
+            <Tarjeta
+              item={{
+                titulo: e.data.titulo,
+                href: ruta(`/investigacion/${e.id}/`),
+                tipo: e.data.tipo,
+                fecha: e.data.fecha,
+                destacado: e.data.destacado,
+                resumen: e.data.resumen,
+                etiquetas: e.data.etiquetas,
+                ...derivarRecursos(e.data),
+              }}
+            />
+          ))}
+        </div>
+      ) : (
+        <p class="suave">Próximamente.</p>
+      )
+    }
+  </section>
+</Base>

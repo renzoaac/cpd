@@ -154,8 +154,34 @@ p + p { margin-top: 12px; }
   .hero { padding-top: 36px; }
   .header-fila { flex-wrap: wrap; row-gap: 6px; }
   .logo img { height: 42px; }
-  .site-header nav { gap: 18px; width: 100%; font-size: 0.92rem; }
+  .site-header nav { gap: 4px 12px; width: 100%; font-size: 0.88rem; flex-wrap: wrap; }
   .wa-largo { display: none; }
   .wa-corto { display: inline; }
   .wa-flotante { padding: 12px 18px; }
 }
+
+/* Explorar (panel del Inicio) */
+[hidden] { display: none !important; }
+.explorador-controles { display: grid; gap: 12px; margin-bottom: 18px; }
+.explorador-controles input[type="search"] {
+  width: 100%; font: inherit; padding: 11px 14px; border: 1px solid var(--borde); border-radius: 6px;
+  background: var(--superficie); color: var(--tinta);
+}
+.chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.chips .etiqueta { min-width: 92px; }
+.chip {
+  font: inherit; font-size: 0.9rem; cursor: pointer; padding: 5px 12px; border-radius: 999px;
+  background: var(--superficie); color: var(--tinta); border: 1px solid var(--borde);
+}
+.chip:hover { border-color: var(--tinta); }
+.chip[aria-pressed="true"] { background: var(--tinta); color: #fff; border-color: var(--tinta); }
+.celda { display: contents; }
+
+/* Ficha de investigación */
+.recursos { margin: 28px 0; }
+.recursos h3 { margin-top: 22px; }
+.presentacion-embed iframe { width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--borde); border-radius: var(--radio); background: var(--superficie); }
+.presentacion-embed figcaption { margin-top: 8px; font-size: 0.92rem; }
+.datos { list-style: none; }
+.datos li { display: flex; flex-direction: column; gap: 2px; padding: 10px 0; border-bottom: 1px solid var(--borde); }
+.cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 28px 0; }

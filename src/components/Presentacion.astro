@@ -1,0 +1,37 @@
+---
+import { formatoTamano, tamanoDeArchivo } from "../lib/datos";
+import { urlEmbebidaSlides } from "../lib/presentacion";
+import type { investigacionSchema } from "../lib/schemas";
+import { ruta } from "../lib/url";
+
+type Presentacion = NonNullable<(typeof investigacionSchema)["_output"]["presentacion"]>;
+
+interface Props {
+  presentacion: Presentacion;
+  titulo: string;
+  /** Solo para pruebas: permite inyectar el tamaño de los archivos. */
+  tamano?: (archivo: string) => number;
+}
+const { presentacion, titulo, tamano = (a: string) => tamanoDeArchivo("presentaciones", a) } = Astro.props;
+
+const slides = presentacion.formato === "slides";
+const archivo = presentacion.formato === "slides" ? undefined : presentacion.archivo;
+const hrefArchivo = archivo && ruta(`/presentaciones/${archivo}`);
+const peso = archivo && formatoTamano(tamano(archivo));
+---
+
+<figure class="recurso presentacion-embed">
+  {slides && <iframe src={urlEmbebidaSlides(presentacion.url)} title={`Presentación: ${titulo}`} loading="lazy" allowfullscreen />}
+  {presentacion.formato === "pdf" && <iframe src={hrefArchivo} title={`Presentación: ${titulo}`} loading="lazy" />}
+  <figcaption>
+    {
+      slides ? (
+        <a href={presentacion.url} target="_blank" rel="noopener">Abrir la presentación en una pestaña nueva</a>
+      ) : (
+        <a href={hrefArchivo} download>
+          Descargar presentación ({presentacion.formato.toUpperCase()}, {peso})
+        </a>
+      )
+    }
+  </figcaption>
+</figure>

@@ -1,0 +1,65 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import CodeTabs from "../../components/CodeTabs.astro";
+import Datos from "../../components/Datos.astro";
+import LookerEmbed from "../../components/LookerEmbed.astro";
+import Presentacion from "../../components/Presentacion.astro";
+import WhatsAppButton from "../../components/WhatsAppButton.astro";
+import { ruta } from "../../lib/url";
+
+export async function getStaticPaths() {
+  const entradas = await getCollection("investigacion");
+  return entradas.map((entrada) => ({ params: { slug: entrada.id }, props: { entrada } }));
+}
+
+const { entrada } = Astro.props;
+const { Content } = await render(entrada);
+const { titulo, resumen, tipo, fecha, programas, looker, presentacion, datos } = entrada.data;
+const etiqueta = tipo === "reflexion" ? "Reflexión" : "Investigación";
+const fechaTexto = fecha.toLocaleDateString("es-PE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const hayRecursos = Boolean(presentacion || looker || programas.length > 0 || datos.length > 0);
+---
+
+<Base titulo={titulo} descripcion={resumen}>
+  <article class="seccion">
+    <p class="tenue"><a href={ruta("/investigacion/")}>← Investigación</a> · {etiqueta} · {fechaTexto}</p>
+    <h1>{titulo}</h1>
+    <p class="lead suave">{resumen}</p>
+    <div class="prose"><Content /></div>
+
+    {
+      hayRecursos && (
+        <section class="recursos">
+          <h2>Recursos</h2>
+          {presentacion && (
+            <>
+              <h3>Presentación</h3>
+              <Presentacion presentacion={presentacion} titulo={titulo} />
+            </>
+          )}
+          {looker && (
+            <>
+              <h3>Dashboard</h3>
+              <LookerEmbed url={looker.url} titulo={titulo} captura={looker.captura} />
+            </>
+          )}
+          {programas.length > 0 && (
+            <>
+              <h3>Código</h3>
+              <CodeTabs archivos={programas} />
+            </>
+          )}
+          {datos.length > 0 && (
+            <>
+              <h3>Datos</h3>
+              <Datos datos={datos} />
+            </>
+          )}
+        </section>
+      )
+    }
+
+    <p class="cta">¿Te sirve para tu tesis o tu investigación? <WhatsAppButton texto="Escribir por WhatsApp" /></p>
+  </article>
+</Base>

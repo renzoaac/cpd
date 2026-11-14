@@ -1,0 +1,107 @@
+---
+import Tarjeta from "./Tarjeta.astro";
+import { opcionesDisponibles } from "../lib/filtro";
+import type { Item } from "../lib/selectors";
+
+interface Props {
+  items: Item[];
+}
+const { items } = Astro.props;
+const opciones = opcionesDisponibles(items);
+
+const tipos: Record<string, string> = {
+  servicio: "Servicios", clase: "Clases", script: "Scripts", dashboard: "Dashboards",
+  aviso: "Avisos", reflexion: "Reflexiones", investigacion: "Investigaciones",
+};
+const recursos: Record<string, string> = {
+  codigo: "Código", presentacion: "Presentación", dashboard: "Dashboard", datos: "Datos",
+};
+const grupos = [
+  { id: "tipos", titulo: "Tipo", valores: opciones.tipos.map((v) => [v, tipos[v] ?? v]) },
+  { id: "herramientas", titulo: "Herramienta", valores: opciones.herramientas.map((v) => [v, v]) },
+  { id: "recursos", titulo: "Recurso", valores: opciones.recursos.map((v) => [v, recursos[v] ?? v]) },
+].filter((g) => g.valores.length > 0);
+
+// Lo único que el navegador necesita para filtrar; las tarjetas ya vienen generadas.
+const indice = items.map(({ titulo, resumen, etiquetas, tipo, herramientas, recursos }) => ({
+  titulo, resumen, etiquetas, tipo, herramientas, recursos,
+}));
+---
+
+<section class="seccion explorador" data-explorador>
+  <h2>Explorar</h2>
+  {
+    items.length === 0 ? (
+      <p class="suave">Próximamente.</p>
+    ) : (
+      <>
+        <div class="explorador-controles" data-controles hidden>
+          <input type="search" data-buscar placeholder="Buscar por tema, herramienta o palabra…" aria-label="Buscar contenido" />
+          {grupos.map((g) => (
+            <div class="chips" data-grupo={g.id}>
+              <span class="etiqueta">{g.titulo}</span>
+              {g.valores.map(([valor, texto]) => (
+                <button type="button" class="chip" aria-pressed="false" data-valor={valor}>{texto}</button>
+              ))}
+            </div>
+          ))}
+          <p class="tenue" data-cuenta aria-live="polite"></p>
+        </div>
+        <div class="tarjetas" data-resultados>
+          {items.map((item, i) => (
+            <div class="celda" data-i={i}><Tarjeta item={item} /></div>
+          ))}
+        </div>
+        <p class="suave" data-vacio hidden>No hay resultados con esos filtros.</p>
+        <script type="application/json" data-indice set:html={JSON.stringify(indice)} />
+      </>
+    )
+  }
+</section>
+
+<script>
+  // Sin JavaScript se ve la lista completa; con JavaScript aparecen los controles y se ocultan las que no coinciden.
+  import { coincide, type Buscable, type Filtros } from "../lib/filtro";
+
+  document.querySelectorAll<HTMLElement>("[data-explorador]").forEach((raiz) => {
+    const json = raiz.querySelector("script[data-indice]")?.textContent;
+    const controles = raiz.querySelector<HTMLElement>("[data-controles]");
+    if (!json || !controles) return;
+
+    const items: Buscable[] = JSON.parse(json);
+    const celdas = raiz.querySelectorAll<HTMLElement>(".celda");
+    const vacio = raiz.querySelector<HTMLElement>("[data-vacio]")!;
+    const cuenta = raiz.querySelector<HTMLElement>("[data-cuenta]")!;
+    const buscar = raiz.querySelector<HTMLInputElement>("[data-buscar]")!;
+
+    const elegidos = (grupo: string) =>
+      [...raiz.querySelectorAll<HTMLElement>(`[data-grupo="${grupo}"] [aria-pressed="true"]`)].map((b) => b.dataset.valor!);
+
+    const aplicar = () => {
+      const filtros: Filtros = {
+        texto: buscar.value,
+        tipos: elegidos("tipos"),
+        herramientas: elegidos("herramientas"),
+        recursos: elegidos("recursos"),
+      };
+      let visibles = 0;
+      celdas.forEach((celda) => {
+        const ok = coincide(items[Number(celda.dataset.i)], filtros);
+        celda.hidden = !ok;
+        if (ok) visibles++;
+      });
+      vacio.hidden = visibles > 0;
+      cuenta.textContent = `${visibles} ${visibles === 1 ? "resultado" : "resultados"}`;
+    };
+
+    controles.hidden = false;
+    buscar.addEventListener("input", aplicar);
+    raiz.querySelectorAll<HTMLButtonElement>(".chip").forEach((chip) =>
+      chip.addEventListener("click", () => {
+        chip.setAttribute("aria-pressed", String(chip.getAttribute("aria-pressed") !== "true"));
+        aplicar();
+      }),
+    );
+    aplicar();
+  });
+</script>

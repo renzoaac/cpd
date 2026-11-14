@@ -20,7 +20,7 @@ function archivos(dir: string, ext: string): string[] {
 }
 
 /** ¿Hay al menos un archivo de contenido publicado en esta colección? (ignora archivos ocultos) */
-function hayContenido(coleccion: "servicios" | "material"): boolean {
+function hayContenido(coleccion: "servicios" | "material" | "investigacion"): boolean {
   const dir = join(RAIZ, "src", "content", coleccion);
   return archivos(dir, ".mdx").concat(archivos(dir, ".md")).length > 0;
 }
@@ -103,6 +103,19 @@ describe("Servicios (sin contenido publicado)", () => {
   });
 });
 
+describe("Investigación y panel Explorar", () => {
+  it("la página de Investigación existe, dice 'Próximamente' solo sin contenido y no muestra datos faltantes", () => {
+    const html = leerPagina("investigacion/index.html");
+    expect(html).toContain("Investigación");
+    if (!hayContenido("investigacion")) expect(html).toContain("Próximamente");
+    expect(html).not.toMatch(FALTANTES);
+  });
+
+  it("el Inicio incluye el panel Explorar", () => {
+    expect(leerPagina("index.html")).toContain("Explorar");
+  });
+});
+
 describe("Material", () => {
   it("indica 'Próximamente' solo si no hay material, y nunca muestra un dato faltante", () => {
     const html = leerPagina("material/index.html");
@@ -142,8 +155,8 @@ describe("estructura común de todas las páginas", () => {
     expect(existsSync(join(DIST, "404.html"))).toBe(true);
   });
 
-  it("el menú tiene exactamente 4 enlaces en el orden del spec", () => {
-    expect(enlacesDelMenu(leerPagina("404.html"))).toEqual(["Inicio", "Servicios", "Material", "Contacto"]);
+  it("el menú tiene exactamente 5 enlaces en el orden del diseño", () => {
+    expect(enlacesDelMenu(leerPagina("404.html"))).toEqual(["Inicio", "Servicios", "Investigación", "Material", "Contacto"]);
   });
 
   it("incluye el botón flotante de WhatsApp con un enlace válido", () => {

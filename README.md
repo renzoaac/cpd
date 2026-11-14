@@ -55,6 +55,36 @@ programas: []            # igual que en servicios
 Texto de la clase.
 ```
 
+### Una reflexión o investigación
+Archivo: `src/content/investigacion/<nombre>.mdx`. Solo `titulo`, `resumen`, `fecha` y `tipo` son obligatorios; todo lo demás es opcional y aparece en la ficha solo si existe.
+
+```mdx
+---
+titulo: "Título de la reflexión"
+resumen: "Una o dos líneas."
+fecha: 2026-11-20
+tipo: "reflexion"         # reflexion | investigacion
+destacado: false
+etiquetas: ["salarios", "datos de panel"]   # opcional; para buscar en el panel Explorar
+programas:               # opcional; código en pestañas
+  - { programa: "R", archivo: "mi-tema/analisis.R" }
+looker:                  # opcional; dashboard
+  url: "https://lookerstudio.google.com/embed/reporting/..."
+presentacion:            # opcional; una de estas tres formas
+  formato: "slides"      # Google Slides: Archivo → Compartir → Publicar en la web
+  url: "https://docs.google.com/presentation/d/e/.../pub"
+  # formato: "pdf" o "pptx" + archivo: "mi-charla.pdf"   (en public/presentaciones/)
+datos:                   # opcional; CSV o Excel en public/datos/
+  - { archivo: "mi-tema/base.csv", titulo: "Base de salarios", fuente: "INEI" }
+---
+Texto en Markdown.
+```
+
+Todo lo que está en `public/` y en el repositorio es público: no subas datos con información personal ni que no tengas derecho a compartir. Un archivo de datos o de presentación que no exista hace fallar la compilación con un mensaje claro.
+
+### El panel "Explorar" del inicio
+Muestra todo el contenido (servicios, material e investigación) con búsqueda y filtros por tipo, herramienta y recurso. Se arma solo con lo que publiques: solo aparecen los filtros que existen. `etiquetas` (en servicios, material e investigación) ayuda a encontrar por tema.
+
 ### Lo que sale solo
 - **Novedades** (inicio): las 5 entradas más recientes por `fecha`.
 - **Destacados** (inicio): hasta 5 con `destacado: true`.

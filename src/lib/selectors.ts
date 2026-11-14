@@ -1,10 +1,16 @@
+export type Recurso = "codigo" | "presentacion" | "dashboard" | "datos";
+
 export type Item = {
   titulo: string;
   href: string;
-  tipo: "servicio" | "clase" | "script" | "dashboard" | "aviso";
+  tipo: "servicio" | "clase" | "script" | "dashboard" | "aviso" | "reflexion" | "investigacion";
   fecha: Date;
   destacado: boolean;
   resumen?: string;
+  /** Para el panel Explorar: temas libres, programas y recursos disponibles. */
+  etiquetas?: string[];
+  herramientas?: string[];
+  recursos?: Recurso[];
 };
 
 /** Más reciente primero; a igual fecha, por título ascendente (orden estable). */
