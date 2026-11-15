@@ -7,6 +7,8 @@ export type Item = {
   fecha: Date;
   destacado: boolean;
   resumen?: string;
+  /** Frase que solo se muestra en Destacados del Inicio. */
+  gancho?: string;
   /** Para el panel Explorar: temas libres, programas y recursos disponibles. */
   etiquetas?: string[];
   herramientas?: string[];

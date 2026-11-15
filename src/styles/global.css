@@ -95,7 +95,8 @@ p + p { margin-top: 12px; }
 .etiqueta { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tinta-tenue); }
 
 .destacados { padding-left: 1.4rem; }
-.destacados li { padding: 6px 0; }
+.destacados li { padding: 8px 0; }
+.gancho { display: block; color: var(--tinta-suave); font-size: 0.95rem; }
 .confianza { padding: 8px 0 24px; }
 
 /* Servicios */

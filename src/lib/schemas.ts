@@ -26,7 +26,11 @@ const dato = z.object({ archivo: z.string(), titulo: z.string(), fuente: z.strin
 
 const etiquetas = z.array(z.string()).default([]);
 
+/** Frase que solo se muestra en la lista Destacados del Inicio. */
+const gancho = z.string().max(140).optional();
+
 export const investigacionSchema = z.object({
+  gancho,
   titulo: z.string(),
   resumen: z.string(),
   fecha: z.coerce.date(),
@@ -40,6 +44,7 @@ export const investigacionSchema = z.object({
 });
 
 export const servicioSchema = z.object({
+  gancho,
   etiquetas,
   titulo: z.string(),
   resumen: z.string(),
@@ -51,6 +56,7 @@ export const servicioSchema = z.object({
 });
 
 export const materialSchema = z.object({
+  gancho,
   etiquetas,
   titulo: z.string(),
   curso: z.string(),

@@ -100,3 +100,21 @@ describe("materialSchema", () => {
     expect(materialSchema.safeParse(sinCurso).success).toBe(false);
   });
 });
+
+describe("gancho", () => {
+  const larga = "x".repeat(141);
+
+  it("es opcional y acepta hasta 140 caracteres en las tres colecciones", () => {
+    const ok = "x".repeat(140);
+    expect(servicioSchema.safeParse({ titulo: "T", resumen: "R", fecha: "2026-11-01", gancho: ok }).success).toBe(true);
+    expect(materialSchema.safeParse({ titulo: "C", curso: "X", tema: "Y", tipo: "clase", fecha: "2026-11-01", gancho: ok }).success).toBe(true);
+    expect(investigacionSchema.safeParse({ titulo: "I", resumen: "R", fecha: "2026-11-10", tipo: "reflexion", gancho: ok }).success).toBe(true);
+    expect(investigacionSchema.parse({ titulo: "I", resumen: "R", fecha: "2026-11-10", tipo: "reflexion" }).gancho).toBeUndefined();
+  });
+
+  it("rechaza un gancho de más de 140 caracteres", () => {
+    expect(servicioSchema.safeParse({ titulo: "T", resumen: "R", fecha: "2026-11-01", gancho: larga }).success).toBe(false);
+    expect(materialSchema.safeParse({ titulo: "C", curso: "X", tema: "Y", tipo: "clase", fecha: "2026-11-01", gancho: larga }).success).toBe(false);
+    expect(investigacionSchema.safeParse({ titulo: "I", resumen: "R", fecha: "2026-11-10", tipo: "reflexion", gancho: larga }).success).toBe(false);
+  });
+});

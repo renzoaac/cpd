@@ -1,0 +1,19 @@
+---
+import type { Item } from "../lib/selectors";
+
+interface Props {
+  items: Item[];
+}
+const { items } = Astro.props;
+---
+
+<ol class="destacados">
+  {
+    items.map((item) => (
+      <li>
+        <a href={item.href}>{item.titulo}</a>
+        {item.gancho && <span class="gancho">{item.gancho}</span>}
+      </li>
+    ))
+  }
+</ol>

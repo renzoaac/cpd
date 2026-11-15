@@ -85,6 +85,9 @@ Todo lo que está en `public/` y en el repositorio es público: no subas datos c
 ### El panel "Explorar" del inicio
 Muestra todo el contenido (servicios, material e investigación) con búsqueda y filtros por tipo, herramienta y recurso. Se arma solo con lo que publiques: solo aparecen los filtros que existen. `etiquetas` (en servicios, material e investigación) ayuda a encontrar por tema.
 
+### El gancho (solo en Destacados)
+Cualquier servicio, material o investigación puede llevar `gancho: "Frase de hasta 140 caracteres"`. Se muestra únicamente en la lista **Destacados** del Inicio, debajo del título, y solo si la entrada tiene `destacado: true`. No aparece en Novedades, en Explorar, en las listas ni en la página de la publicación.
+
 ### Lo que sale solo
 - **Novedades** (inicio): las 5 entradas más recientes por `fecha`.
 - **Destacados** (inicio): hasta 5 con `destacado: true`.

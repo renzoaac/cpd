@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import Destacados from "../components/Destacados.astro";
 import Explorador from "../components/Explorador.astro";
 import Tarjeta from "../components/Tarjeta.astro";
 import WhatsAppButton from "../components/WhatsAppButton.astro";
@@ -50,13 +51,7 @@ const bajada =
     <h2>Destacados</h2>
     {
       top.length > 0 ? (
-        <ol class="destacados">
-          {top.map((item) => (
-            <li>
-              <a href={item.href}>{item.titulo}</a>
-            </li>
-          ))}
-        </ol>
+        <Destacados items={top} />
       ) : (
         <p class="suave">Próximamente.</p>
       )
