@@ -101,3 +101,16 @@ El flujo `.github/workflows/deploy.yml` prueba, compila con `build:prod` y publi
 
 - `SITE_URL`: la dirección pública, por ejemplo `https://usuario.github.io` (o tu dominio propio).
 - `BASE_PATH`: `/nombre-del-repositorio` si se publica en `usuario.github.io/nombre-del-repositorio`; `/` con dominio propio.
+
+### Bloque de acceso por WhatsApp (solicitud)
+Una investigación puede mostrar, arriba de todo y antes del resumen, un recuadro con un botón que abre tu WhatsApp con un mensaje ya escrito. Sirve para ofrecer materiales (por ejemplo, una hoja de cálculo) sin publicarlos en la página:
+
+```yaml
+solicitud:
+  titulo: "Acceso inmediato: base de datos y gráficos"
+  texto: "Frase que explica qué se ofrece."
+  boton: "Pedir la base de datos por WhatsApp"
+  mensaje: "Mensaje que llegará escrito a tu WhatsApp."
+```
+
+Los archivos que se entregan por WhatsApp no se suben al repositorio.

@@ -4,6 +4,7 @@ import Base from "../../layouts/Base.astro";
 import CodeTabs from "../../components/CodeTabs.astro";
 import Datos from "../../components/Datos.astro";
 import LookerEmbed from "../../components/LookerEmbed.astro";
+import Solicitud from "../../components/Solicitud.astro";
 import Presentacion from "../../components/Presentacion.astro";
 import WhatsAppButton from "../../components/WhatsAppButton.astro";
 import { ruta } from "../../lib/url";
@@ -15,16 +16,16 @@ export async function getStaticPaths() {
 
 const { entrada } = Astro.props;
 const { Content } = await render(entrada);
-const { titulo, resumen, tipo, fecha, programas, looker, presentacion, datos } = entrada.data;
-const etiqueta = tipo === "reflexion" ? "Reflexión" : "Investigación";
+const { titulo, resumen, tipo, fecha, programas, looker, presentacion, datos, solicitud } = entrada.data;
 const fechaTexto = fecha.toLocaleDateString("es-PE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const hayRecursos = Boolean(presentacion || looker || programas.length > 0 || datos.length > 0);
 ---
 
 <Base titulo={titulo} descripcion={resumen}>
   <article class="seccion">
-    <p class="tenue"><a href={ruta("/investigacion/")}>← Investigación</a> · {etiqueta} · {fechaTexto}</p>
+    <p class="tenue"><a href={ruta("/investigacion/")}>← Investigación</a>{tipo === "reflexion" && " · Reflexión"} · {fechaTexto}</p>
     <h1>{titulo}</h1>
+    {solicitud && <Solicitud solicitud={solicitud} />}
     <p class="lead suave">{resumen}</p>
     <div class="prose"><Content /></div>
 

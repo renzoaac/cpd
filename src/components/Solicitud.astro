@@ -1,0 +1,19 @@
+---
+import { SITE } from "../config/site";
+import type { investigacionSchema } from "../lib/schemas";
+import { whatsappHref } from "../lib/whatsapp";
+
+type Solicitud = NonNullable<(typeof investigacionSchema)["_output"]["solicitud"]>;
+
+interface Props {
+  solicitud: Solicitud;
+}
+const { solicitud } = Astro.props;
+const href = whatsappHref(SITE.whatsappNumber, solicitud.mensaje);
+---
+
+<aside class="solicitud">
+  <h2>{solicitud.titulo}</h2>
+  <p>{solicitud.texto}</p>
+  <a class="btn btn-wa" href={href} target="_blank" rel="noopener">{solicitud.boton}</a>
+</aside>

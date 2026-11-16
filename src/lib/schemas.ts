@@ -29,8 +29,17 @@ const etiquetas = z.array(z.string()).default([]);
 /** Frase que solo se muestra en la lista Destacados del Inicio. */
 const gancho = z.string().max(140).optional();
 
+/** Bloque destacado al inicio de la ficha que lleva a tu WhatsApp con un mensaje ya escrito. */
+const solicitud = z.object({
+  titulo: z.string(),
+  texto: z.string(),
+  boton: z.string(),
+  mensaje: z.string(),
+});
+
 export const investigacionSchema = z.object({
   gancho,
+  solicitud: solicitud.optional(),
   titulo: z.string(),
   resumen: z.string(),
   fecha: z.coerce.date(),

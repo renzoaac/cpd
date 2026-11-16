@@ -43,7 +43,7 @@ describe("Inicio", () => {
   it("muestra Novedades y Destacados, con 'Próximamente' solo si no hay contenido", () => {
     expect(html()).toContain("Novedades");
     expect(html()).toContain("Destacados");
-    if (!hayContenido("servicios") && !hayContenido("material")) {
+    if (!hayContenido("servicios") && !hayContenido("material") && !hayContenido("investigacion")) {
       expect(html()).toContain("Próximamente");
     }
   });
@@ -172,6 +172,19 @@ describe("estructura común de todas las páginas", () => {
     for (const texto of textos) {
       expect(texto).not.toMatch(/@keyframes/);
       expect(texto).not.toMatch(/transition\s*:/);
+    }
+  });
+});
+
+describe("fichas de investigación con bloque de acceso", () => {
+  it("si una ficha tiene el bloque de solicitud, aparece antes del resumen y enlaza a WhatsApp", () => {
+    const dir = join(DIST, "investigacion");
+    const paginas = existsSync(dir) ? archivos(dir, "index.html").filter((p) => !p.endsWith(join("investigacion", "index.html"))) : [];
+    for (const pagina of paginas) {
+      const html = readFileSync(pagina, "utf8");
+      if (!html.includes('class="solicitud"')) continue;
+      expect(html.indexOf('class="solicitud"'), pagina).toBeLessThan(html.indexOf('class="lead'));
+      expect(html, pagina).toMatch(/class="solicitud"[\s\S]*href="https:\/\/wa\.me\/\d+\?text=/);
     }
   });
 });

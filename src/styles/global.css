@@ -92,6 +92,8 @@ p + p { margin-top: 12px; }
 .tarjeta:hover { border-color: var(--tinta); }
 .tarjeta-grande { padding: 26px; border-left: 4px solid var(--tinta); }
 .tarjeta-grande h3 { font-size: 1.35rem; }
+/* Las tarjetas muestran como máximo 4 líneas del resumen */
+.tarjeta p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; }
 .etiqueta { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tinta-tenue); }
 
 .destacados { padding-left: 1.4rem; }
@@ -179,6 +181,9 @@ p + p { margin-top: 12px; }
 .celda { display: contents; }
 
 /* Ficha de investigación */
+.solicitud { background: var(--superficie); border: 1px solid var(--borde); border-left: 4px solid var(--wa); border-radius: var(--radio); padding: 20px 22px; margin: 6px 0 22px; }
+.solicitud h2 { font-size: 1.15rem; margin-bottom: 6px; }
+.solicitud p { color: var(--tinta-suave); margin-bottom: 14px; }
 .recursos { margin: 28px 0; }
 .recursos h3 { margin-top: 22px; }
 .presentacion-embed iframe { width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--borde); border-radius: var(--radio); background: var(--superficie); }

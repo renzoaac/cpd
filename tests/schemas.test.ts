@@ -118,3 +118,28 @@ describe("gancho", () => {
     expect(investigacionSchema.safeParse({ titulo: "I", resumen: "R", fecha: "2026-11-10", tipo: "reflexion", gancho: larga }).success).toBe(false);
   });
 });
+
+describe("solicitud (bloque de acceso por WhatsApp)", () => {
+  const base = { titulo: "I", resumen: "R", fecha: "2026-11-10", tipo: "investigacion" };
+  const solicitud = {
+    titulo: "Acceso inmediato",
+    texto: "Pide la base de datos.",
+    boton: "Pedir por WhatsApp",
+    mensaje: "Hola, quiero la base de datos.",
+  };
+
+  it("es opcional", () => {
+    expect(investigacionSchema.parse(base).solicitud).toBeUndefined();
+  });
+
+  it("acepta título, texto, botón y mensaje", () => {
+    expect(investigacionSchema.parse({ ...base, solicitud }).solicitud).toEqual(solicitud);
+  });
+
+  it("exige todos sus campos", () => {
+    for (const campo of ["titulo", "texto", "boton", "mensaje"]) {
+      const { [campo]: _omitido, ...incompleta } = solicitud as Record<string, string>;
+      expect(investigacionSchema.safeParse({ ...base, solicitud: incompleta }).success, campo).toBe(false);
+    }
+  });
+});
