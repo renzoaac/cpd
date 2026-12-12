@@ -65,6 +65,8 @@ export const servicioSchema = z.object({
 });
 
 export const materialSchema = z.object({
+  /** Archivo .ipynb dentro de src/notebooks/. */
+  notebook: z.string().optional(),
   gancho,
   etiquetas,
   titulo: z.string(),

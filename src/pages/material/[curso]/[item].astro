@@ -2,6 +2,7 @@
 import { getCollection, render } from "astro:content";
 import Base from "../../../layouts/Base.astro";
 import CodeTabs from "../../../components/CodeTabs.astro";
+import Notebook from "../../../components/Notebook.astro";
 import LookerEmbed from "../../../components/LookerEmbed.astro";
 import WhatsAppButton from "../../../components/WhatsAppButton.astro";
 import { slugCurso } from "../../../lib/material";
@@ -20,7 +21,7 @@ export async function getStaticPaths() {
 
 const { entrada } = Astro.props;
 const { Content } = await render(entrada);
-const { titulo, curso, tema, resumen, programas, looker } = entrada.data;
+const { titulo, curso, tema, resumen, programas, looker, notebook } = entrada.data;
 ---
 
 <Base titulo={titulo} descripcion={resumen ?? `${tema} · ${curso}`}>
@@ -31,6 +32,7 @@ const { titulo, curso, tema, resumen, programas, looker } = entrada.data;
     <h1>{titulo}</h1>
     {resumen && <p class="lead suave">{resumen}</p>}
     <div class="prose"><Content /></div>
+    {notebook && <Notebook archivo={notebook} />}
     {looker && <LookerEmbed url={looker.url} titulo={titulo} captura={looker.captura} />}
     {programas.length > 0 && <CodeTabs archivos={programas} />}
     <p><WhatsAppButton texto="Consultar por WhatsApp" /></p>

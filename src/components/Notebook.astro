@@ -1,0 +1,49 @@
+---
+import "katex/dist/katex.min.css";
+import { Code } from "astro:components";
+import { leerNotebook } from "../lib/notebook";
+
+interface Props {
+  /** Nombre del archivo dentro de src/notebooks/, p. ej. "clase-1.ipynb". */
+  archivo: string;
+}
+const { archivo } = Astro.props;
+
+const notebooks = import.meta.glob("/src/notebooks/*.ipynb", { query: "?raw", import: "default", eager: true });
+const json = notebooks[`/src/notebooks/${archivo}`] as string | undefined;
+if (json === undefined) throw new Error(`Notebook no encontrado: src/notebooks/${archivo}`);
+const celdas = leerNotebook(json);
+---
+
+<div class="nb">
+  {
+    celdas.map((c) =>
+      c.tipo === "texto" ? (
+        <div class="nb-texto" set:html={c.html} />
+      ) : (
+        <div class="nb-celda">
+          <div class="nb-marca">In [{c.numero ?? " "}]:</div>
+          <div class="nb-entrada">
+            <Code code={c.codigo} lang="python" />
+          </div>
+          {c.salidas.length > 0 && (
+            <>
+              <div class="nb-marca nb-marca-salida">Out [{c.numero ?? " "}]:</div>
+              <div class="nb-salida">
+                {c.salidas.map((s) =>
+                  s.tipo === "imagen" ? (
+                    <img src={s.contenido} alt="Gráfico generado por el código" />
+                  ) : s.tipo === "html" ? (
+                    <div class="nb-tabla" set:html={s.contenido} />
+                  ) : (
+                    <pre class:list={{ "nb-error": s.tipo === "error" }}>{s.contenido}</pre>
+                  ),
+                )}
+              </div>
+            </>
+          )}
+        </div>
+      ),
+    )
+  }
+</div>
