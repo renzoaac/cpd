@@ -7,10 +7,10 @@ import { ruta } from "../../lib/url";
 const cursos = agruparMaterial(await materialItems());
 ---
 
-<Base titulo="Material" descripcion="Material de enseñanza por curso y tema: clases, scripts y dashboards.">
+<Base titulo="Material" descripcion="Material de enseñanza por curso y tema: guías, clases, scripts y dashboards.">
   <section class="seccion">
     <h1>Material</h1>
-    <p class="lead suave">Clases, scripts y dashboards organizados por curso y tema.</p>
+    <p class="lead suave">Guías, clases, scripts y dashboards organizados por curso y tema.</p>
     {
       cursos.length > 0 ? (
         <div class="tarjetas">
