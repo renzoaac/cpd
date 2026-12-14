@@ -1,0 +1,70 @@
+---
+titulo: "De la idea al modelo en 5 pasos"
+resumen: "Cómo pasar de 'me interesa la educación' a una ecuación que puedes defender."
+gancho: "Tienes un tema. Falta convertirlo en un modelo."
+curso: "Tesis y herramientas"
+tema: "Tesis"
+tipo: "clase"
+fecha: 2026-12-13
+orden: 2
+solicitud:
+  titulo: "¿Atascado en el paso 2?"
+  texto: "Cuéntame tu idea y la aterrizamos en una pregunta que se pueda estimar."
+  boton: "Escríbeme por WhatsApp"
+  mensaje: "Hola Renzo, tengo un tema de tesis y quiero convertirlo en un modelo"
+---
+import Causal from "../../../figuras/variable-omitida.svg";
+
+<p class="gancho-intro">"Quiero hacer mi tesis sobre educación." Lindo tema. Todavía no es una pregunta.</p>
+
+Entre el tema y la regresión hay un recorrido corto, y saltárselo es lo que deja a tantas tesis dando vueltas. Haz los pasos en orden: cada uno decide el siguiente.
+
+## El camino
+<ol class="flujo">
+<li><strong>Tema:</strong> educación e ingresos.</li>
+<li><strong>Pregunta:</strong> ¿cuánto más gana una persona por cada año adicional de estudios en el Perú?</li>
+<li><strong>Teoría:</strong> capital humano. La ecuación de Mincer: educación y experiencia explican el ingreso.</li>
+<li><strong>Datos:</strong> ENAHO, módulo de empleo e ingresos.</li>
+<li><strong>Modelo:</strong> ln(ingreso) = β₀ + β₁ educación + β₂ experiencia + β₃ experiencia² + u</li>
+</ol>
+
+**Cómo se conectan los pasos.** La teoría te dice qué variables poner y qué signo esperar: aquí, β₁ y β₂ positivos y β₃ negativo, porque la experiencia rinde cada vez menos. Los datos te dicen si puedes medirlas. En la ENAHO, por ejemplo, los años de estudio no vienen listos: se construyen a partir del nivel y grado aprobados.
+
+## La prueba de la buena pregunta
+| Pregunta floja | Pregunta que sí sirve |
+|---|---|
+| ¿Influye la educación? | ¿Cuánto cambia el ingreso por un año más? |
+| ¿Cómo está el empleo? | ¿Qué aumenta la probabilidad de tener empleo formal? |
+| ¿Funciona el programa? | ¿Cuánto cambió la asistencia escolar en quienes lo recibieron, frente a quienes no? |
+
+Una buena pregunta dice **qué** mides, **en quién**, **dónde** y **cuándo**.
+
+Antes de enamorarte de tu pregunta, hazle un control de viabilidad: ¿existe la variable?, ¿hay suficientes observaciones para tu grupo?, ¿está en todos los años que quieres comparar? Si alguna respuesta es no, ajusta la pregunta ahora.
+
+## Antes de estimar, dibuja
+<figure class="figura"><Causal /><figcaption>Un dibujo de cinco minutos te muestra lo que tu regresión no está viendo.</figcaption></figure>
+
+Se lee así: una flecha significa "influye en". La habilidad apunta a la educación y al ingreso a la vez, y por eso confunde. Tienes tres salidas: conseguir una variable que la aproxime, usar una estrategia como variables instrumentales o panel, o reconocer en tus conclusiones que el resultado es una asociación.
+
+## Elige el modelo por tu variable
+| Si tu variable es… | Empieza con… |
+|---|---|
+| Un monto (ingreso, gasto) | Mínimos cuadrados, casi siempre en logaritmos |
+| Un sí o no | Logit o probit |
+| Un conteo (número de hijos) | Poisson |
+| La misma unidad en varios años | Datos de panel |
+| Una serie en el tiempo | Modelos de series de tiempo |
+
+La tabla es un punto de partida, no una sentencia. Después vienen los supuestos, el diseño muestral y las pruebas que confirman si el modelo aguanta.
+
+<div class="clave">
+<p><strong>Tu tarea (10 minutos)</strong></p>
+<p>Escribe tu pregunta en una sola línea. Debajo: tu variable a explicar, tres que la expliquen con su signo esperado y una que no puedas medir.</p>
+</div>
+
+## Para saber más
+<ul class="refs">
+<li>Angrist, J. D. y Pischke, J.-S. (2009). <em>Mostly Harmless Econometrics</em>. Princeton University Press. https://doi.org/10.1515/9781400829828</li>
+<li>Huntington-Klein, N. (2021). <em>The Effect: An Introduction to Research Design and Causality</em>. Chapman and Hall/CRC. Lectura libre en https://theeffectbook.net</li>
+<li>Angrist, J. D. y Pischke, J.-S. (2010). The credibility revolution in empirical economics. <em>Journal of Economic Perspectives, 24</em>(2), 3-30. https://doi.org/10.1257/jep.24.2.3</li>
+</ul>

@@ -261,3 +261,26 @@ p + p { margin-top: 12px; }
   .nb-celda { grid-template-columns: minmax(0, 1fr); }
   .nb-marca { text-align: left; padding-top: 0; }
 }
+
+/* Publicaciones visuales: esquemas, tarjetas comparativas y cierres */
+.prose table { display: block; overflow-x: auto; border-collapse: collapse; margin: 14px 0; font-size: 0.92rem; }
+.prose th, .prose td { text-align: left; vertical-align: top; padding: 8px 12px; border-bottom: 1px solid var(--borde); }
+.prose pre { padding: 14px 16px; border-radius: var(--radio); overflow-x: auto; font-size: 0.86rem; margin: 10px 0; }
+.gancho-intro { font-size: 1.2rem; font-weight: 700; border-left: 4px solid var(--wa); padding-left: 14px; margin: 18px 0; }
+.flujo { list-style: none; padding: 0 !important; display: grid; gap: 22px; margin: 18px 0; counter-reset: paso; }
+.flujo li { position: relative; background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); padding: 12px 16px 12px 54px; }
+.flujo li::before { counter-increment: paso; content: counter(paso); position: absolute; left: 14px; top: 12px; width: 28px; height: 28px; border-radius: 50%; background: var(--tinta); color: var(--sobre-tinta); font-weight: 700; display: grid; place-items: center; }
+.flujo li + li::after { content: "↓"; position: absolute; top: -24px; left: 21px; color: var(--tinta-tenue); }
+.par { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px 0 18px; }
+.par > div { background: var(--superficie); border: 1px solid var(--borde); border-top: 3px solid var(--borde); border-radius: var(--radio); padding: 10px 14px; font-size: 0.95rem; }
+.par > .mal { border-top-color: #c0392b; }
+.par > .bien { border-top-color: var(--wa); }
+.par strong { display: block; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tinta-tenue); }
+.clave { background: var(--superficie); border: 2px solid var(--tinta); border-radius: var(--radio); padding: 14px 18px; margin: 24px 0; }
+.clave p + p { margin-top: 4px; }
+.figura { margin: 20px 0; }
+.figura svg { width: 100%; max-width: 480px; height: auto; background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); }
+.figura figcaption { font-size: 0.88rem; color: var(--tinta-tenue); margin-top: 6px; }
+.refs { font-size: 0.88rem; color: var(--tinta-suave); padding-left: 1.2rem; overflow-wrap: anywhere; }
+.refs li { margin-bottom: 6px; }
+@media (max-width: 600px) { .par { grid-template-columns: 1fr; } }

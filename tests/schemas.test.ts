@@ -143,3 +143,11 @@ describe("solicitud (bloque de acceso por WhatsApp)", () => {
     }
   });
 });
+
+describe("solicitud en material", () => {
+  it("las clases pueden llevar su propio mensaje de WhatsApp", () => {
+    const solicitud = { titulo: "T", texto: "X", boton: "B", mensaje: "Vengo de la clase" };
+    const m = materialSchema.parse({ titulo: "C", curso: "X", tema: "Y", tipo: "clase", fecha: "2026-11-01", solicitud });
+    expect(m.solicitud).toEqual(solicitud);
+  });
+});

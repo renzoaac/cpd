@@ -2,6 +2,7 @@
 import { getCollection, render } from "astro:content";
 import Base from "../../../layouts/Base.astro";
 import CodeTabs from "../../../components/CodeTabs.astro";
+import Solicitud from "../../../components/Solicitud.astro";
 import SerieNav from "../../../components/SerieNav.astro";
 import Notebook from "../../../components/Notebook.astro";
 import LookerEmbed from "../../../components/LookerEmbed.astro";
@@ -25,7 +26,7 @@ export async function getStaticPaths() {
 const { entrada } = Astro.props;
 const { Content } = await render(entrada);
 const serie = buscarSerie(await materialItems(), entrada.id);
-const { titulo, curso, tema, resumen, programas, looker, notebook } = entrada.data;
+const { titulo, curso, tema, resumen, programas, looker, notebook, solicitud } = entrada.data;
 ---
 
 <Base titulo={titulo} descripcion={resumen ?? `${tema} · ${curso}`}>
@@ -41,6 +42,6 @@ const { titulo, curso, tema, resumen, programas, looker, notebook } = entrada.da
     {looker && <LookerEmbed url={looker.url} titulo={titulo} captura={looker.captura} />}
     {programas.length > 0 && <CodeTabs archivos={programas} />}
     <SerieNav serie={serie} curso={curso} posicion="final" />
-    <p><WhatsAppButton texto="Consultar por WhatsApp" /></p>
+    {solicitud ? <Solicitud solicitud={solicitud} /> : <p><WhatsAppButton texto="Consultar por WhatsApp" /></p>}
   </article>
 </Base>

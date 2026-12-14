@@ -1,0 +1,90 @@
+---
+titulo: "7 errores que hunden la econometría de tu tesis (y cómo salir a flote)"
+resumen: "Los tropiezos más comunes, cada uno con su arreglo. Lectura de 5 minutos."
+gancho: "¿Tu regresión aguanta las preguntas del jurado?"
+curso: "Tesis y herramientas"
+tema: "Tesis"
+tipo: "clase"
+fecha: 2026-12-13
+orden: 1
+solicitud:
+  titulo: "¿Te reconociste en alguno?"
+  texto: "Revisemos tu modelo juntos: tú haces la tesis, yo te acompaño con el método."
+  boton: "Escríbeme por WhatsApp"
+  mensaje: "Hola Renzo, leí los 7 errores y quiero revisar el modelo de mi tesis"
+---
+import Curva from "../../../figuras/recta-vs-curva.svg";
+
+<p class="gancho-intro">La econometría no es difícil. Mal explicada, sí.</p>
+
+Casi ningún problema de tesis es de fórmulas. Son decisiones. Mira estas siete.
+
+Úsalos como lista de revisión: lee cada uno pensando en tu propio modelo y anota cuáles te tocan. Encontrarlos ahora te cuesta una tarde; que los encuentre el jurado puede costarte meses.
+
+## 1. Empezar por la base de datos
+<div class="par">
+<div class="mal"><strong>Pasa esto</strong>"Tengo la ENAHO, ¿qué puedo regresionar?"</div>
+<div class="bien"><strong>Mejor así</strong>"¿Cuánto rinde un año más de estudios?" y recién ahí buscas datos.</div>
+</div>
+
+Cuando partes de la base, terminas acomodando la pregunta a las variables que encontraste, y en la sustentación cuesta explicar para qué sirve tu estudio. Escribe primero tu pregunta en una línea y recién después revisa si la encuesta tiene lo que necesitas, en los años que necesitas.
+
+## 2. Decir "causa" cuando solo hay correlación
+<div class="par">
+<div class="mal"><strong>Pasa esto</strong>"La educación <em>genera</em> un 8 % más de ingreso."</div>
+<div class="bien"><strong>Mejor así</strong>"Se <em>asocia</em> con 8 % más." Para decir "causa" necesitas un diseño que lo sostenga.</div>
+</div>
+
+¿Por qué tanto cuidado? Quienes estudian más suelen diferenciarse también en otras cosas: su familia, su lugar de origen, sus habilidades. La regresión simple mezcla todo eso. Para hablar de causa necesitas una estrategia: un experimento, variables instrumentales, diferencias en diferencias o una regresión discontinua. Si no la tienes, escribe "se asocia": no le quita valor a tu tesis.
+
+## 3. Olvidar una variable importante
+<div class="par">
+<div class="mal"><strong>Pasa esto</strong>Lo que dejas fuera se cuela en el error y contamina tus coeficientes.</div>
+<div class="bien"><strong>Mejor así</strong>Antes de estimar, anota qué más explica tu variable y si se relaciona con tus regresores.</div>
+</div>
+
+Hay una regla para saber hacia dónde te equivocas. Si lo omitido aumenta tu variable explicada y además se mueve en el mismo sentido que tu regresor, el coeficiente sale más alto de lo que debería. La habilidad y los estudios son el ejemplo clásico. Si no puedes medirla, busca una variable que la aproxime o decláralo como limitación.
+
+## 4. Meter una recta donde hay una curva
+<figure class="figura"><Curva /><figcaption>Datos simulados. La recta se equivoca en los extremos y en el centro.</figcaption></figure>
+
+**Arreglo:** grafica primero. Luego prueba logaritmos o un término al cuadrado.
+
+Si usas un término al cuadrado, ojo al interpretar: el efecto ya no es un solo número. Con experiencia y experiencia al cuadrado, un año más pesa distinto para quien recién empieza que para quien lleva veinte. Calcúlalo en dos o tres puntos y muéstralo. Para saber si aún falta forma, mira los residuos o usa la prueba RESET.
+
+## 5. Ignorar la heterocedasticidad
+<div class="par">
+<div class="mal"><strong>Pasa esto</strong>Errores estándar mal calculados: tus "significativos" pueden no serlo.</div>
+<div class="bien"><strong>Mejor así</strong>Errores robustos. Y si es encuesta, factor de expansión y conglomerados.</div>
+</div>
+
+La heterocedasticidad significa que la dispersión del error cambia según el caso: entre personas con posgrado los ingresos suelen variar mucho más que entre quienes solo terminaron primaria. Los coeficientes no se sesgan por esto, pero los errores estándar sí quedan mal, y con ellos tus pruebas. Contrástala con Breusch-Pagan o White.
+
+## 6. Leer solo las estrellitas
+| Un p-valor pequeño… | |
+|---|---|
+| Dice que los datos cuadran mal con la hipótesis nula (bajo los supuestos del modelo) | ✅ |
+| Dice que el efecto es grande | ❌ |
+| Dice la probabilidad de que tu hipótesis sea cierta | ❌ |
+
+**Arreglo:** reporta magnitud, intervalo de confianza y qué significa en soles.
+
+Con muestras enormes, como la ENAHO, hasta un efecto diminuto puede salir "significativo". Y al revés: que no sea significativo no demuestra que el efecto sea cero; quizá tu muestra no alcanza para verlo.
+
+## 7. Controlar por todo lo que encuentres
+Más variables no siempre es mejor. Algunas son **malos controles**: si estudias el efecto de la educación y controlas por el tipo de empleo, que también depende de la educación, le quitas parte del efecto que querías medir.
+
+La pregunta que te salva: **¿esta variable se decide antes o después de lo que estoy estudiando?** El sexo o la región de nacimiento vienen antes. El puesto de trabajo viene después de estudiar, así que piénsalo dos veces antes de ponerlo.
+
+<div class="clave">
+<p><strong>Tu chequeo en 30 segundos</strong></p>
+<p>Pregunta clara · variables justificadas · gráfico visto · errores robustos · magnitud explicada · nada de "causa" sin diseño.</p>
+</div>
+
+## Para saber más
+<ul class="refs">
+<li>Wooldridge, J. M. (2020). <em>Introductory Econometrics: A Modern Approach</em> (7.ª ed.). Cengage.</li>
+<li>Kennedy, P. E. (2002). Sinning in the basement: What are the rules? The ten commandments of applied econometrics. <em>Journal of Economic Surveys, 16</em>(4), 569-589. https://doi.org/10.1111/1467-6419.00179</li>
+<li>Wasserstein, R. L. y Lazar, N. A. (2016). The ASA statement on p-values. <em>The American Statistician, 70</em>(2), 129-133. https://doi.org/10.1080/00031305.2016.1154108</li>
+<li>Cinelli, C., Forney, A. y Pearl, J. A crash course in good and bad controls. <em>Sociological Methods &amp; Research, 53</em>(3), 1071-1104. https://doi.org/10.1177/00491241221099552</li>
+</ul>

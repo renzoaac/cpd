@@ -1,0 +1,80 @@
+---
+titulo: "¿Stata, R o Python? La misma regresión en los tres"
+resumen: "Un mismo modelo, tres lenguajes, y una guía corta para elegir."
+gancho: "Deja de discutir qué programa es mejor. Míralos trabajar."
+curso: "Tesis y herramientas"
+tema: "Herramientas"
+tipo: "clase"
+fecha: 2026-12-13
+orden: 4
+solicitud:
+  titulo: "¿Quieres aprender uno de los tres?"
+  texto: "Dicto R, Stata y Python partiendo de tu propio problema, no de la teoría sin fin."
+  boton: "Escríbeme por WhatsApp"
+  mensaje: "Hola Renzo, quiero aprender a hacer regresiones en R, Stata o Python"
+---
+import CodeTabs from "../../../components/CodeTabs.astro";
+import { ruta } from "../../../lib/url";
+
+<p class="gancho-intro">El programa es el cubierto. La econometría es la comida.</p>
+
+Muchos se traban eligiendo programa antes de saber qué van a estimar. Hagamos lo contrario: un solo modelo, resuelto de tres maneras.
+
+## El reto
+¿Cuánto se asocia un año más de estudios con el ingreso? Mismo modelo, mismos datos, errores robustos:
+
+<p style="text-align:center"><strong>ln(ingreso) = β₀ + β₁ educación + β₂ experiencia + u</strong></p>
+
+<a href={ruta("/datos/ingresos-simulados.csv")} download>Descarga los datos (CSV, 500 casos simulados)</a> y pruébalo tú.
+
+**¿Por qué así?** El logaritmo permite leer los coeficientes como cambios porcentuales aproximados. Los errores robustos protegen tus pruebas cuando la dispersión del ingreso no es pareja.
+
+## El código
+
+Para correrlo: guarda el CSV y el script en **la misma carpeta** y haz que el programa trabaje desde ahí. En R, instala una vez los paquetes con `install.packages(c("sandwich", "lmtest"))`. En Python, con `pip install pandas statsmodels`.
+<CodeTabs archivos={[
+  { programa: "Stata", archivo: "tres-programas/regresion.do" },
+  { programa: "R", archivo: "tres-programas/regresion.R" },
+  { programa: "Python", archivo: "tres-programas/regresion.py" },
+]} />
+
+## Lo que debes obtener
+| Variable | Coeficiente | Error robusto (HC1) |
+|---|---|---|
+| Educación | 0,0840 | 0,0085 |
+| Experiencia | 0,0204 | 0,0024 |
+| Constante | 5,6479 | 0,0971 |
+
+N = 500 · R² = 0,252
+
+**Léelo así:** un año más de estudios se asocia con un ingreso cerca de **8,8 % mayor**, con la experiencia constante. Datos simulados: no describen al Perú.
+
+¿De dónde sale el 8,8 %? El coeficiente 0,0840 es una diferencia en logaritmos; para pasarlo a porcentaje exacto se calcula exp(0,0840) − 1.
+
+¿No te salen estos números? Revisa tres cosas: que sea el mismo archivo, que la variable dependiente esté en logaritmo y que los errores sean del tipo HC1.
+
+> Ojo de detalle: con errores robustos, Python usa por defecto la distribución normal y Stata y R la t. Coeficientes y errores coinciden; el p-valor puede variar apenas.
+
+## ¿Cuál elijo?
+| | Stata | R | Python |
+|---|---|---|---|
+| Costo | Licencia pagada | Gratis | Gratis |
+| Primer día | El más directo | Toma un poco más | Toma un poco más |
+| Brilla en | Encuestas y econometría aplicada | Estadística y gráficos | Automatizar y aprendizaje automático |
+| Elígelo si | Tu asesor o institución lo usa | Quieres investigar sin pagar licencia | Trabajarás con datos y programación |
+
+Ninguno te convierte en mejor econometrista por sí solo. Los tres estiman lo mismo; lo que cambia es la comodidad, el costo y lo que use la gente con la que trabajas.
+
+<div class="clave">
+<p><strong>Mi consejo</strong></p>
+<p>Aprende uno bien. El segundo te costará la mitad, porque lo difícil (pensar el modelo) ya lo sabrás.</p>
+</div>
+
+## Para saber más
+<ul class="refs">
+<li>Wooldridge, J. M. (2020). <em>Introductory Econometrics: A Modern Approach</em> (7.ª ed.). Cengage.</li>
+<li>Zeileis, A. (2004). Econometric computing with HC and HAC covariance matrix estimators. <em>Journal of Statistical Software, 11</em>(10). https://doi.org/10.18637/jss.v011.i10</li>
+<li>Seabold, S. y Perktold, J. (2010). Statsmodels: Econometric and statistical modeling with Python. <em>Proceedings of the 9th Python in Science Conference</em>, 92-96. https://doi.org/10.25080/Majora-92bf1922-011</li>
+<li>R Core Team. <em>R: A language and environment for statistical computing</em>. https://www.r-project.org</li>
+<li>StataCorp. <em>Stata Base Reference Manual: regress</em>. https://www.stata.com/manuals/rregress.pdf</li>
+</ul>

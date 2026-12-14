@@ -1,0 +1,10 @@
+<svg viewBox="0 0 400 215" role="img" aria-label="55 % de citas inventadas en GPT-3.5 y 18 % en GPT-4" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif" font-size="15" fill="var(--tinta)">
+<text x="20" y="30" text-anchor="start" font-weight="700">Referencias inventadas por ChatGPT</text>
+<text x="20" y="84" text-anchor="start" >GPT-3.5</text>
+<rect x="95" y="60" width="242.00000000000003" height="36" rx="4" fill="#d0584b"/>
+<text x="347.0" y="84" text-anchor="start" font-weight="700">55 %</text>
+<text x="20" y="144" text-anchor="start" >GPT-4</text>
+<rect x="95" y="120" width="79.2" height="36" rx="4" fill="#d0584b"/>
+<text x="184.2" y="144" text-anchor="start" font-weight="700">18 %</text>
+<text x="20" y="190" text-anchor="start" fill="var(--tinta-suave)" font-size="13">Walters y Wilder (2023). Hoy hay modelos nuevos.</text>
+</svg>
