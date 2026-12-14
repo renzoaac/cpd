@@ -59,3 +59,17 @@ describe("leerNotebook", () => {
     expect(() => leerNotebook("no es json")).toThrow(/notebook/);
   });
 });
+
+describe("etiquetas de celda", () => {
+  const celda = (tags: string[]) => ({
+    cell_type: "code", execution_count: 1, source: "secreto()", metadata: { tags },
+    outputs: [{ output_type: "stream", text: "visible" }],
+  });
+  it("remove-input deja solo el resultado", () => {
+    const [c] = leerNotebook(JSON.stringify({ cells: [celda(["remove-input"])] }));
+    expect(c).toMatchObject({ tipo: "codigo", codigo: "", salidas: [{ tipo: "texto", contenido: "visible" }] });
+  });
+  it("remove-cell omite la celda completa", () => {
+    expect(leerNotebook(JSON.stringify({ cells: [celda(["remove-cell"])] }))).toEqual([]);
+  });
+});

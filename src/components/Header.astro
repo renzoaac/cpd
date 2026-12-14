@@ -18,6 +18,10 @@ const enlaces = [
     <a class="logo" href={ruta("/")} aria-label={SITE.nombre}>
       <Image src={logo} alt={SITE.nombre} width={220} loading="eager" />
     </a>
+    <button type="button" class="boton-tema" data-cambiar-tema>
+      <span class="ver-claro">🌙 Modo oscuro</span>
+      <span class="ver-oscuro">☀️ Modo claro</span>
+    </button>
     <nav aria-label="Principal">
       {enlaces.map((e) => <a href={e.href}>{e.texto}</a>)}
     </nav>

@@ -1,0 +1,52 @@
+---
+import type { Serie } from "../lib/serie";
+import { slugCurso } from "../lib/material";
+import { ruta } from "../lib/url";
+
+interface Props {
+  serie: Serie | null;
+  curso: string;
+  posicion: "inicio" | "final";
+}
+const { serie, curso, posicion } = Astro.props;
+---
+
+{
+  serie && posicion === "inicio" && (
+    <aside class="serie" aria-label="Partes del curso">
+      <p class="etiqueta">
+        Curso <a href={ruta(`/material/${slugCurso(curso)}/`)}>{curso}</a>
+      </p>
+      <p class="serie-titulo">
+        {serie.nombre} · Parte {serie.parte} de {serie.partes.length}
+      </p>
+      <ol>
+        {serie.partes.map((p) => (
+          <li value={p.parte}>
+            <a href={ruta(`/material/${p.id}/`)} aria-current={p.parte === serie.parte ? "page" : undefined}>
+              {p.titulo}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </aside>
+  )
+}
+{
+  serie && posicion === "final" && (
+    <nav class="serie-pasos" aria-label="Continuar el curso">
+      {serie.anterior && (
+        <a class="paso" href={ruta(`/material/${serie.anterior.id}/`)}>
+          <span class="etiqueta">← Regresar a la Parte {serie.anterior.parte}</span>
+          {serie.anterior.titulo}
+        </a>
+      )}
+      {serie.siguiente && (
+        <a class="paso paso-siguiente" href={ruta(`/material/${serie.siguiente.id}/`)}>
+          <span class="etiqueta">Continuar con la Parte {serie.siguiente.parte} →</span>
+          {serie.siguiente.titulo}
+        </a>
+      )}
+    </nav>
+  )
+}

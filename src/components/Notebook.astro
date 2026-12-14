@@ -22,10 +22,14 @@ const celdas = leerNotebook(json);
         <div class="nb-texto" set:html={c.html} />
       ) : (
         <div class="nb-celda">
-          <div class="nb-marca">In [{c.numero ?? " "}]:</div>
-          <div class="nb-entrada">
-            <Code code={c.codigo} lang="python" />
-          </div>
+          {c.codigo && (
+            <>
+              <div class="nb-marca">In [{c.numero ?? " "}]:</div>
+              <div class="nb-entrada">
+                <Code code={c.codigo} lang="python" />
+              </div>
+            </>
+          )}
           {c.salidas.length > 0 && (
             <>
               <div class="nb-marca nb-marca-salida">Out [{c.numero ?? " "}]:</div>

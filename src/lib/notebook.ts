@@ -38,10 +38,12 @@ export function leerNotebook(json: string): Celda[] {
 
   return celdas.flatMap((c): Celda[] => {
     const fuente = unir(c.source);
-    if (!fuente.trim()) return [];
+    const etiquetas: string[] = c.metadata?.tags ?? [];
+    // Etiquetas estándar de Jupyter: ocultar la celda entera o solo su código.
+    if (!fuente.trim() || etiquetas.includes("remove-cell")) return [];
     if (c.cell_type === "markdown") return [{ tipo: "texto", html: markdown.parse(fuente) as string }];
     if (c.cell_type !== "code") return [];
     const salidas = (c.outputs ?? []).map(leerSalida).filter((s: Salida | null): s is Salida => s !== null);
-    return [{ tipo: "codigo", numero: c.execution_count ?? null, codigo: fuente, salidas }];
+    return [{ tipo: "codigo", numero: c.execution_count ?? null, codigo: etiquetas.includes("remove-input") ? "" : fuente, salidas }];
   });
 }

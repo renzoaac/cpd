@@ -25,7 +25,7 @@ function verificarUbicacion(item: MaterialItem): void {
 }
 
 const porOrdenYTitulo = (a: MaterialItem, b: MaterialItem) =>
-  (a.orden ?? Number.MAX_SAFE_INTEGER) - (b.orden ?? Number.MAX_SAFE_INTEGER) || a.titulo.localeCompare(b.titulo, "es");
+  (a.orden ?? a.parte ?? Number.MAX_SAFE_INTEGER) - (b.orden ?? b.parte ?? Number.MAX_SAFE_INTEGER) || a.titulo.localeCompare(b.titulo, "es");
 
 /** Agrupa Curso → Tema → ítems. Cursos por nombre; temas por su primer ítem; ítems por orden y título. */
 export function agruparMaterial(items: MaterialItem[]): Curso[] {
