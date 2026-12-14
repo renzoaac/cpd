@@ -76,7 +76,7 @@ export const materialSchema = z.object({
   titulo: z.string(),
   curso: z.string(),
   tema: z.string(),
-  tipo: z.enum(["clase", "script", "dashboard", "aviso"]),
+  tipo: z.enum(["clase", "script", "dashboard", "aviso", "guia"]),
   fecha: z.coerce.date(),
   destacado: z.boolean().default(false),
   orden: z.number().optional(),

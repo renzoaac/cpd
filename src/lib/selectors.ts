@@ -3,7 +3,7 @@ export type Recurso = "codigo" | "presentacion" | "dashboard" | "datos";
 export type Item = {
   titulo: string;
   href: string;
-  tipo: "servicio" | "clase" | "script" | "dashboard" | "aviso" | "reflexion" | "investigacion";
+  tipo: "servicio" | "clase" | "script" | "dashboard" | "aviso" | "guia" | "reflexion" | "investigacion";
   fecha: Date;
   destacado: boolean;
   resumen?: string;
