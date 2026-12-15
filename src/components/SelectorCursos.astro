@@ -1,0 +1,81 @@
+---
+import { CURSOS, INTERESES } from "../config/cursos";
+import { ruta } from "../lib/url";
+import CursoDetalle from "./CursoDetalle.astro";
+---
+
+<section class="seccion cursos" id="cursos" data-cursos>
+  <h2>¿Qué quieres aprender?</h2>
+  <p class="suave">Elige un curso y mira al instante su objetivo, su temario y un mini reto para probarte.</p>
+
+  <div class="chips cursos-filtro" role="group" aria-label="Filtrar cursos por interés" hidden>
+    <button type="button" class="chip" data-interes="" aria-pressed="true">Todos</button>
+    {INTERESES.map((i) => <button type="button" class="chip" data-interes={i.id} aria-pressed="false">{i.texto}</button>)}
+  </div>
+
+  <div class="cursos-fila">
+    <nav class="cursos-lista" aria-label="Cursos">
+      {
+        CURSOS.map((c, i) => (
+          <a
+            href={ruta(`/cursos/${c.slug}/`)}
+            data-curso={c.slug}
+            data-intereses={c.intereses.join(" ")}
+            aria-current={i === 0 ? "true" : undefined}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d={c.icono} /></svg>
+            <span class="cursos-nombre">{c.nombre}</span>
+            <span class="cursos-gancho">{c.gancho}</span>
+          </a>
+        ))
+      }
+    </nav>
+    <div class="cursos-paneles">
+      {
+        CURSOS.map((c, i) => (
+          <div data-panel-curso={c.slug} hidden={i > 0}>
+            <CursoDetalle curso={c} />
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  // Sin JavaScript cada opción lleva a la página del curso; con JavaScript, el detalle se abre aquí mismo.
+  document.querySelectorAll<HTMLElement>("[data-cursos]").forEach((raiz) => {
+    const enlaces = [...raiz.querySelectorAll<HTMLAnchorElement>("[data-curso]")];
+    const paneles = [...raiz.querySelectorAll<HTMLElement>("[data-panel-curso]")];
+    const chips = [...raiz.querySelectorAll<HTMLButtonElement>("[data-interes]")];
+    const zona = raiz.querySelector<HTMLElement>(".cursos-paneles")!;
+
+    const elegir = (slug: string) => {
+      enlaces.forEach((e) =>
+        e.dataset.curso === slug ? e.setAttribute("aria-current", "true") : e.removeAttribute("aria-current"),
+      );
+      paneles.forEach((p) => (p.hidden = p.dataset.panelCurso !== slug));
+    };
+
+    enlaces.forEach((e) =>
+      e.addEventListener("click", (ev) => {
+        if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return; // abrir en otra pestaña sigue funcionando
+        ev.preventDefault();
+        elegir(e.dataset.curso!);
+        // En celular el detalle queda debajo de la lista: se lleva al lector hasta él.
+        if (matchMedia("(max-width: 860px)").matches) zona.scrollIntoView();
+      }),
+    );
+
+    raiz.querySelector<HTMLElement>(".cursos-filtro")!.hidden = false;
+    chips.forEach((chip) =>
+      chip.addEventListener("click", () => {
+        const interes = chip.dataset.interes!;
+        chips.forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
+        enlaces.forEach((e) => (e.hidden = interes !== "" && !e.dataset.intereses!.split(" ").includes(interes)));
+        const visibles = enlaces.filter((e) => !e.hidden);
+        if (!visibles.some((e) => e.hasAttribute("aria-current"))) elegir(visibles[0].dataset.curso!);
+      }),
+    );
+  });
+</script>

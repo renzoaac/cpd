@@ -38,6 +38,10 @@ Texto en Markdown: datos, modelo, resultados, interpretación.
 
 El código va en `src/code/` (por ejemplo `src/code/precios/analisis.R`). Programas permitidos: `R`, `Stata`, `Python`, `Looker Studio`, `Otro`.
 
+### Un curso (selector del inicio)
+
+Los cursos están en `src/config/cursos.ts`: nombre, horas, objetivo, temario, mini reto y mensaje de WhatsApp. Cada uno crea su página en `/cursos/<slug>/`. Las horas de los módulos deben sumar la duración total (15 a 24 horas); una prueba lo comprueba.
+
 ### Un material de clase
 Archivo: `src/content/material/<curso>/<archivo>.mdx`, donde `<curso>` es el nombre del curso en minúsculas, sin acentos y con guiones (`Econometría I` → `econometria-i`). Si la carpeta no coincide, la compilación falla con un mensaje claro.
 

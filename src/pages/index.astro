@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import Destacados from "../components/Destacados.astro";
 import Explorador from "../components/Explorador.astro";
+import SelectorCursos from "../components/SelectorCursos.astro";
 import Tarjeta from "../components/Tarjeta.astro";
 import WhatsAppButton from "../components/WhatsAppButton.astro";
 import { PENDIENTE, SITE } from "../config/site";
@@ -26,8 +27,13 @@ const bajada =
   <section class="hero">
     <h1>{titulo}</h1>
     <p class="lead suave">{bajada}</p>
-    <WhatsAppButton />
+    <div class="hero-acciones">
+      <WhatsAppButton />
+      <a class="btn btn-borde" href="#cursos">Ver cursos</a>
+    </div>
   </section>
+
+  <SelectorCursos />
 
   <Explorador items={novedades(items, items.length)} />
 

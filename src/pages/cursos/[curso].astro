@@ -1,0 +1,18 @@
+---
+import CursoDetalle from "../../components/CursoDetalle.astro";
+import { CURSOS } from "../../config/cursos";
+import Base from "../../layouts/Base.astro";
+import { ruta } from "../../lib/url";
+
+export function getStaticPaths() {
+  return CURSOS.map((curso) => ({ params: { curso: curso.slug }, props: { curso } }));
+}
+const { curso } = Astro.props;
+---
+
+<Base titulo={curso.nombre} descripcion={curso.objetivo}>
+  <div class="seccion">
+    <p class="tenue curso-volver"><a href={ruta("/cursos/")}>← Todos los cursos</a></p>
+    <CursoDetalle curso={curso} pagina />
+  </div>
+</Base>

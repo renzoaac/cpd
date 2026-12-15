@@ -2,6 +2,7 @@ import { execSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
+import { CURSOS } from "../src/config/cursos";
 import { PENDIENTE, SITE } from "../src/config/site";
 
 const RAIZ = process.cwd();
@@ -75,6 +76,24 @@ describe("Inicio", () => {
     const esperado = SITE.heroTitulo === PENDIENTE ? SITE.nombre : SITE.heroTitulo;
     expect(html()).toMatch(new RegExp(`<h1[^>]*>\\s*${esperado}`));
     expect(html()).not.toContain("PENDIENTE");
+  });
+});
+
+describe("Cursos", () => {
+  it("el Inicio muestra los cursos antes que las publicaciones", () => {
+    const html = leerPagina("index.html");
+    const cursos = html.indexOf('id="cursos"');
+    expect(cursos).toBeGreaterThan(-1);
+    expect(html.indexOf("<h2>Explorar")).toBeGreaterThan(cursos);
+    expect(html.indexOf("<h2>Novedades")).toBeGreaterThan(cursos);
+  });
+
+  it("cada curso tiene su propia página, sin datos faltantes", () => {
+    for (const c of CURSOS) {
+      const html = leerPagina(`cursos/${c.slug}/index.html`);
+      expect(html).toContain(c.nombre);
+      expect(html).not.toMatch(FALTANTES);
+    }
   });
 });
 

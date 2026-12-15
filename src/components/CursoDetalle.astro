@@ -1,0 +1,92 @@
+---
+import { SITE } from "../config/site";
+import type { Curso } from "../config/cursos";
+import { ruta } from "../lib/url";
+import { whatsappHref } from "../lib/whatsapp";
+
+interface Props {
+  curso: Curso;
+  /** En su propia página el temario va abierto; en el selector, plegado. */
+  pagina?: boolean;
+}
+const { curso, pagina = false } = Astro.props;
+const href = whatsappHref(SITE.whatsappNumber, curso.mensaje);
+const Titulo = pagina ? "h1" : "h3";
+const Sub = pagina ? "h2" : "h4";
+---
+
+<article class="curso">
+  <header class="curso-cabecera">
+    <p class="etiqueta">{curso.horas} horas · {curso.modulos.length} temas</p>
+    <Titulo>{curso.nombre}</Titulo>
+    <p class="suave">{curso.objetivo}</p>
+  </header>
+
+  <div class="curso-cuerpo">
+    <section>
+      <Sub>Temario</Sub>
+      <div class="curso-franja" aria-hidden="true">
+        {curso.modulos.map((m, i) => <span style={`flex-grow:${m.horas}`}>{i + 1}</span>)}
+      </div>
+      <ol class="temario">
+        {
+          curso.modulos.map((m, i) => (
+            <li>
+              <details open={pagina}>
+                <summary>
+                  <span class="temario-num">{i + 1}</span>
+                  <span class="temario-titulo">{m.titulo}</span>
+                  <span class="temario-horas">{m.horas} h</span>
+                </summary>
+                <p>{m.resumen}</p>
+              </details>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <div class="curso-lado">
+      <section class="reto">
+        <p class="etiqueta">Mini reto · elige una respuesta</p>
+        <p class="reto-pregunta">{curso.reto.pregunta}</p>
+        {
+          curso.reto.opciones.map((o) => (
+            <details name={`reto-${curso.slug}`}>
+              <summary>{o.texto}</summary>
+              <p>{o.respuesta}</p>
+            </details>
+          ))
+        }
+      </section>
+      <section>
+        <Sub>Al terminar podrás</Sub>
+        <ul class="logros">{curso.logros.map((l) => <li>{l}</li>)}</ul>
+      </section>
+      <section class="curso-datos">
+        <p><strong>Para quién:</strong> {curso.paraQuien}</p>
+        <p><strong>Qué necesitas:</strong> {curso.requisitos}</p>
+      </section>
+    </div>
+  </div>
+
+  <footer class="curso-pie">
+    <a class="btn btn-wa" href={href} target="_blank" rel="noopener">Me interesa, quiero más información</a>
+    {!pagina && <a href={ruta(`/cursos/${curso.slug}/`)}>Ver en su propia página</a>}
+    <p class="tenue">Horario, modalidad y costo se coordinan por WhatsApp.</p>
+  </footer>
+  {
+    pagina && (
+      <p class="tenue curso-fuente">
+        Temario propio. Como referencia se consultó:{" "}
+        {curso.referencias.map((r, i) => (
+          <>
+            {i > 0 && "; "}
+            <a href={r.url} target="_blank" rel="noopener">{r.texto}</a>
+          </>
+        ))}
+        . No implica vínculo con esas instituciones.
+      </p>
+    )
+  }
+</article>
