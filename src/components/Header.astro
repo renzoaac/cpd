@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import logo from "../assets/logo-completo.jpg";
+import BotonIdioma from "./BotonIdioma.astro";
 import { SITE } from "../config/site";
 import { ruta } from "../lib/url";
 
@@ -18,10 +19,13 @@ const enlaces = [
     <a class="logo" href={ruta("/")} aria-label={SITE.nombre}>
       <Image src={logo} alt={SITE.nombre} width={220} loading="eager" />
     </a>
-    <button type="button" class="boton-tema" data-cambiar-tema>
-      <span class="ver-claro">🌙 Modo oscuro</span>
-      <span class="ver-oscuro">☀️ Modo claro</span>
-    </button>
+    <div class="header-botones">
+      <BotonIdioma />
+      <button type="button" class="boton-tema" data-cambiar-tema>
+        <span class="ver-claro">🌙 Modo oscuro</span>
+        <span class="ver-oscuro">☀️ Modo claro</span>
+      </button>
+    </div>
     <nav aria-label="Principal">
       {enlaces.map((e) => <a href={e.href}>{e.texto}</a>)}
     </nav>

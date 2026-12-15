@@ -20,11 +20,18 @@ describe("catálogo de cursos", () => {
   });
 
   it("cada curso dura entre 15 y 24 horas y sus módulos suman exactamente esa duración", () => {
-    for (const c of CURSOS) {
+    for (const c of CURSOS.filter((c) => c.horas !== undefined)) {
       expect(c.horas, c.slug).toBeGreaterThanOrEqual(15);
       expect(c.horas, c.slug).toBeLessThanOrEqual(24);
-      expect(c.modulos.reduce((s, m) => s + m.horas, 0), c.slug).toBe(c.horas);
+      expect(c.modulos.reduce((s, m) => s + (m.horas ?? 0), 0), c.slug).toBe(c.horas);
     }
+  });
+
+  it("la asesoría de tesis no promete horas fijas: va según el avance", async () => {
+    expect(CURSOS.filter((c) => c.horas === undefined).map((c) => c.slug)).toEqual(["asesoria-de-tesis"]);
+    const html = await render(CursoDetalle, { curso: CURSOS.find((c) => c.slug === "asesoria-de-tesis") });
+    expect(html).toContain("Según tu avance");
+    expect(html).not.toMatch(/\d+ (h|horas)\b/);
   });
 
   it("cada interés del filtro lleva al menos a un curso y ningún curso queda fuera", () => {

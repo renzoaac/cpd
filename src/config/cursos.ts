@@ -12,7 +12,8 @@ export interface Curso {
   nombre: string;
   /** Frase corta de la tarjeta. */
   gancho: string;
-  horas: number;
+  /** Sin horas, el curso se muestra como "Según tu avance". */
+  horas?: number;
   intereses: Interes[];
   /** Trazo del ícono (SVG de 24 × 24). */
   icono: string;
@@ -21,7 +22,7 @@ export interface Curso {
   logros: string[];
   paraQuien: string;
   requisitos: string;
-  modulos: { titulo: string; resumen: string; horas: number }[];
+  modulos: { titulo: string; resumen: string; horas?: number }[];
   /** Pregunta corta: cada opción revela su propia respuesta. */
   reto: { pregunta: string; opciones: { texto: string; respuesta: string }[] };
   /** Programas universitarios públicos consultados para armar el temario. */
@@ -179,7 +180,6 @@ export const CURSOS: Curso[] = [
     slug: "asesoria-de-tesis",
     nombre: "Asesoría de tesis",
     gancho: "Tú haces la tesis. Yo te acompaño con el método.",
-    horas: 15,
     intereses: ["tesis"],
     icono: "M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h5",
     objetivo: "Llevar tu tesis de una idea suelta a un trabajo que entiendes y puedes sustentar.",
@@ -191,12 +191,12 @@ export const CURSOS: Curso[] = [
     paraQuien: "Tesistas de pregrado y posgrado en economía, finanzas y ciencias sociales, en cualquier etapa.",
     requisitos: "Un tema, aunque sea vago. Si ya tienes avance, partimos de ahí.",
     modulos: [
-      { titulo: "Pregunta y problema", horas: 2, resumen: "Convertir tu tema en una pregunta concreta, con objetivos e hipótesis que encajan." },
-      { titulo: "Literatura y marco teórico", horas: 2, resumen: "Encontrar los estudios clave y usarlos para sustentar tu modelo, no para rellenar." },
-      { titulo: "Estrategia empírica", horas: 3, resumen: "Elegir método y variables, y anticipar las críticas antes que el jurado." },
-      { titulo: "Datos", horas: 3, resumen: "Ubicar, limpiar y describir tu base. Aprendes a hacerlo tú, en tu programa." },
-      { titulo: "Estimación y robustez", horas: 3, resumen: "Estimar, diagnosticar y comprobar que tu resultado no depende de un solo modelo." },
-      { titulo: "Redacción y sustentación", horas: 2, resumen: "Contar tus hallazgos con claridad y practicar las preguntas difíciles." },
+      { titulo: "Pregunta y problema", resumen: "Convertir tu tema en una pregunta concreta, con objetivos e hipótesis que encajan." },
+      { titulo: "Literatura y marco teórico", resumen: "Encontrar los estudios clave y usarlos para sustentar tu modelo, no para rellenar." },
+      { titulo: "Estrategia empírica", resumen: "Elegir método y variables, y anticipar las críticas antes que el jurado." },
+      { titulo: "Datos", resumen: "Ubicar, limpiar y describir tu base. Aprendes a hacerlo tú, en tu programa." },
+      { titulo: "Estimación y robustez", resumen: "Estimar, diagnosticar y comprobar que tu resultado no depende de un solo modelo." },
+      { titulo: "Redacción y sustentación", resumen: "Contar tus hallazgos con claridad y practicar las preguntas difíciles." },
     ],
     reto: {
       pregunta: "¿Cuál de estas ya es una pregunta de tesis que puedes responder con datos?",

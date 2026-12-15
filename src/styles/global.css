@@ -31,8 +31,12 @@
 .boton-tema {
   font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; white-space: nowrap;
   background: var(--fondo); color: var(--tinta); border: 1px solid var(--tinta-tenue); border-radius: 999px; padding: 6px 12px;
-  order: 3;
 }
+.header-botones { display: flex; gap: 8px; order: 3; }
+.ver-en, :root[data-idioma="en"] .ver-es { display: none; }
+:root[data-idioma="en"] .ver-en { display: inline; }
+:root[data-traduciendo] body { visibility: hidden; }
+.corto { display: none; }
 .ver-oscuro, :root[data-tema="oscuro"] .ver-claro { display: none; }
 :root[data-tema="oscuro"] .ver-oscuro { display: inline; }
 /* El logo y los gráficos tienen fondo blanco: se presentan como una ficha */
@@ -185,7 +189,11 @@ p + p { margin-top: 12px; }
   h1 { font-size: 1.8rem; }
   .hero { padding-top: 36px; }
   .header-fila { flex-wrap: wrap; row-gap: 6px; }
-  .boton-tema { order: 0; }
+  .header-fila { column-gap: 8px; }
+  .header-botones { order: 0; gap: 6px; }
+  .boton-tema { padding: 6px 10px; }
+  .largo { display: none; }
+  .corto { display: inline; }
   .logo img { height: 42px; }
   .site-header nav { gap: 4px 12px; width: 100%; font-size: 0.88rem; flex-wrap: wrap; }
   .wa-largo { display: none; }

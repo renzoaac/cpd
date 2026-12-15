@@ -17,7 +17,7 @@ const Sub = pagina ? "h2" : "h4";
 
 <article class="curso">
   <header class="curso-cabecera">
-    <p class="etiqueta">{curso.horas} horas · {curso.modulos.length} temas</p>
+    <p class="etiqueta">{curso.horas ? `${curso.horas} horas` : "Según tu avance"} · {curso.modulos.length} temas</p>
     <Titulo>{curso.nombre}</Titulo>
     <p class="suave">{curso.objetivo}</p>
   </header>
@@ -25,9 +25,11 @@ const Sub = pagina ? "h2" : "h4";
   <div class="curso-cuerpo">
     <section>
       <Sub>Temario</Sub>
-      <div class="curso-franja" aria-hidden="true">
-        {curso.modulos.map((m, i) => <span style={`flex-grow:${m.horas}`}>{i + 1}</span>)}
-      </div>
+      {curso.horas && (
+        <div class="curso-franja" aria-hidden="true">
+          {curso.modulos.map((m, i) => <span style={`flex-grow:${m.horas}`}>{i + 1}</span>)}
+        </div>
+      )}
       <ol class="temario">
         {
           curso.modulos.map((m, i) => (
@@ -36,7 +38,7 @@ const Sub = pagina ? "h2" : "h4";
                 <summary>
                   <span class="temario-num">{i + 1}</span>
                   <span class="temario-titulo">{m.titulo}</span>
-                  <span class="temario-horas">{m.horas} h</span>
+                  {m.horas && <span class="temario-horas">{m.horas} h</span>}
                 </summary>
                 <p>{m.resumen}</p>
               </details>

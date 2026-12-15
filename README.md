@@ -38,6 +38,10 @@ Texto en Markdown: datos, modelo, resultados, interpretación.
 
 El código va en `src/code/` (por ejemplo `src/code/precios/analisis.R`). Programas permitidos: `R`, `Stata`, `Python`, `Looker Studio`, `Otro`.
 
+### Versión en inglés
+
+El contenido se escribe en español y `public/en.json` guarda la traducción de cada texto (clave: el texto exacto en español). Al publicar algo nuevo o cambiar un texto hay que actualizar ese archivo: `npm test` lista lo que falte. El código y las referencias (`class="refs"`) no se traducen.
+
 ### Un curso (selector del inicio)
 
 Los cursos están en `src/config/cursos.ts`: nombre, horas, objetivo, temario, mini reto y mensaje de WhatsApp. Cada uno crea su página en `/cursos/<slug>/`. Las horas de los módulos deben sumar la duración total (15 a 24 horas); una prueba lo comprueba.

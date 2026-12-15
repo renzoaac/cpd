@@ -86,7 +86,9 @@ const indice = items.map(({ titulo, resumen, etiquetas, tipo, herramientas, recu
       };
       let visibles = 0;
       celdas.forEach((celda) => {
-        const ok = coincide(items[Number(celda.dataset.i)], filtros);
+        const item = items[Number(celda.dataset.i)];
+        // Se busca también en lo que se ve en la tarjeta, para que funcione en inglés.
+        const ok = coincide({ ...item, resumen: `${item.resumen ?? ""} ${celda.textContent}` }, filtros);
         celda.hidden = !ok;
         if (ok) visibles++;
       });

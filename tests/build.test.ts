@@ -2,6 +2,8 @@ import { execSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
+import { traducir } from "../src/lib/idioma";
+import { textosVisibles } from "./textos";
 import { CURSOS } from "../src/config/cursos";
 import { PENDIENTE, SITE } from "../src/config/site";
 
@@ -76,6 +78,13 @@ describe("Inicio", () => {
     const esperado = SITE.heroTitulo === PENDIENTE ? SITE.nombre : SITE.heroTitulo;
     expect(html()).toMatch(new RegExp(`<h1[^>]*>\\s*${esperado}`));
     expect(html()).not.toContain("PENDIENTE");
+  });
+});
+
+describe("versión en inglés", () => {
+  it("todo texto publicado tiene su traducción en public/en.json", () => {
+    const dic = JSON.parse(leerPagina("en.json"));
+    expect(textosVisibles(DIST).filter((t) => traducir(t, dic) === null)).toEqual([]);
   });
 });
 

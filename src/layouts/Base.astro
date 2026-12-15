@@ -4,6 +4,7 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import FloatingWhatsApp from "../components/FloatingWhatsApp.astro";
 import { SITE } from "../config/site";
+import { SCRIPT_IDIOMA } from "../lib/idioma";
 import { SCRIPT_TEMA } from "../lib/tema";
 import { ruta } from "../lib/url";
 
@@ -22,6 +23,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script is:inline set:html={SCRIPT_TEMA} />
+    <script is:inline set:html={SCRIPT_IDIOMA} />
     <title>{tituloCompleto}</title>
     {descripcion && <meta name="description" content={descripcion} />}
     <link rel="canonical" href={canonical} />

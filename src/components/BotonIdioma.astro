@@ -1,0 +1,50 @@
+---
+import { ruta } from "../lib/url";
+---
+
+<button type="button" class="boton-tema boton-idioma" data-cambiar-idioma={ruta("/en.json")}>
+  <span class="ver-es" lang="en" title="View this site in English">🌐 <span class="largo">English</span><span class="corto">EN</span></span>
+  <span class="ver-en" lang="es" title="Ver el sitio en español">🌐 <span class="largo">Español</span><span class="corto">ES</span></span>
+</button>
+
+<script>
+  import { traducir, traducirNodo, type Diccionario } from "../lib/idioma";
+
+  const raiz = document.documentElement;
+  const boton = document.querySelector<HTMLButtonElement>("[data-cambiar-idioma]")!;
+  const recordar = (v: string) => {
+    try { localStorage.setItem("idioma", v); } catch {}
+  };
+
+  async function aIngles() {
+    try {
+      const r = await fetch(boton.dataset.cambiarIdioma!);
+      if (!r.ok) throw new Error(String(r.status));
+      const dic: Diccionario = await r.json();
+      traducirNodo(document.body, dic);
+      const [titulo, ...resto] = document.title.split(" · ");
+      document.title = [traducir(titulo, dic) ?? titulo, ...resto].join(" · ");
+      raiz.lang = "en";
+      raiz.dataset.idioma = "en";
+      // Lo que la página escriba después (p. ej. "3 resultados") también se traduce.
+      new MutationObserver((cambios) =>
+        cambios.forEach((c) => c.addedNodes.forEach((n) => traducirNodo(n, dic))),
+      ).observe(document.body, { childList: true, subtree: true });
+    } catch {
+      raiz.dataset.idioma = "es"; // sin conexión: se queda en español
+    } finally {
+      delete raiz.dataset.traduciendo;
+    }
+  }
+
+  boton.addEventListener("click", () => {
+    if (raiz.dataset.idioma === "en") {
+      recordar("es");
+      location.reload(); // el original en español es la propia página
+    } else {
+      recordar("en");
+      aIngles();
+    }
+  });
+  if (raiz.dataset.idioma === "en") aIngles();
+</script>
